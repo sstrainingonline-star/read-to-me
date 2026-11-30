@@ -1,40 +1,194 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183456"><title>RTM — Read To Me | Learning Support</title>
 <style>
-:root{--blue:#183456;--blue2:#284d79;--red:#e56c5a;--cream:#fff8ed;--ink:#1b3553;--muted:#65788e;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:var(--blue);color:#fff;padding:14px max(18px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#fff2e9;color:var(--blue);border-radius:13px;padding:9px 12px;font-weight:900;font-size:18px}.brand strong{display:block;font-size:19px;line-height:1.15}.brand small{font-size:12px;color:#d9e6f5}.shell{max-width:1060px;margin:30px auto;padding:0 16px}.login{max-width:480px;margin:42px auto}.panel{background:#fff;border:1px solid #e8e4df;border-radius:20px;padding:26px;box-shadow:0 12px 30px #122e4a12}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#65809f;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;margin:0 0 12px;letter-spacing:-.8px}h2{font-size:22px;margin:0 0 12px}p{margin:8px 0 16px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}label{display:block;font-weight:750;font-size:14px;margin:15px 0 7px}input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:13px;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:3px solid #c4dcf5;border-color:#5384b8}textarea{min-height:240px;resize:vertical;line-height:1.6;font-size:22px}button,.upload{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:13px 16px;min-height:49px;font-weight:800;text-align:center}.primary{background:var(--red);color:white}.navy{background:var(--blue);color:white}.outline{background:white;color:var(--blue);border:1.5px solid #b9c9db}.full{width:100%}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row>*{flex:1;min-width:130px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.tab{background:#eaf0f7;color:#254b76}.tab.active{background:var(--blue);color:white}.hidden{display:none!important}.message{min-height:22px;font-size:13px;color:#a33e34;margin:12px 0}.demo{border:1px dashed #a9bbd1;background:#f1f5fa;border-radius:12px;padding:12px;font-size:13px;margin-top:18px}.demo b{display:block;margin-bottom:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.status{font-size:12px;background:#e6f4e8;color:#21623b;padding:8px 11px;border-radius:100px;font-weight:750}.preview{width:100%;max-height:300px;object-fit:contain;background:#edf2f7;border:1px solid var(--line);border-radius:12px;margin:12px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.controls input[type=range]{padding:0;accent-color:var(--red)}.controls label{margin-top:0}.info{margin-top:20px;padding:13px 17px;background:#eaf1f8;border-left:4px solid #6f94bf;border-radius:7px;font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.row small{display:block;color:var(--muted)}.danger{color:#aa423a}.admin-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.admin-form label{margin-top:0}.admin-form button{white-space:nowrap}.code{font-family:ui-monospace,monospace;font-weight:800;letter-spacing:1px}.subtle{font-size:12px;color:#748398}.top-exit{border:1px solid #ffffff70;background:transparent;color:#fff;padding:8px 12px;min-height:38px}.foot{text-align:center;color:#8190a2;font-size:12px;padding:18px}.select-note{font-size:13px;color:#506d90}.pill{font-size:12px;color:#8a4b20;background:#fff0d7;border-radius:30px;padding:7px 11px}.loader{display:none}.loader.show{display:block}.switch{display:flex;align-items:center;gap:9px;font-size:13px}.switch input{width:auto} @media(max-width:740px){.shell{margin:20px auto}.login{margin:18px auto}.panel{padding:19px}.grid,.controls,.admin-form{grid-template-columns:1fr}.reader-header{align-items:flex-start;flex-direction:column}.brand strong{font-size:17px}textarea{min-height:210px}header{padding:12px 14px}}
+:root{--blue:#183456;--blue2:#284d79;--red:#e56c5a;--cream:#fff8ed;--ink:#1b3553;--muted:#65788e;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:var(--blue);color:#fff;padding:14px max(18px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#fff2e9;color:var(--blue);border-radius:13px;padding:9px 12px;font-weight:900;font-size:18px}.brand strong{display:block;font-size:19px;line-height:1.15}.brand small{font-size:12px;color:#d9e6f5}.shell{max-width:1060px;margin:30px auto;padding:0 16px}.login{max-width:480px;margin:42px auto}.panel{background:#fff;border:1px solid #e8e4df;border-radius:20px;padding:26px;box-shadow:0 12px 30px #122e4a12}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#65809f;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;margin:0 0 12px;letter-spacing:-.8px}h2{font-size:22px;margin:0 0 12px}p{margin:8px 0 16px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}label{display:block;font-weight:750;font-size:14px;margin:15px 0 7px}input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:13px;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:3px solid #c4dcf5;border-color:#5384b8}textarea{min-height:240px;resize:vertical;line-height:1.6;font-size:22px}button,.upload{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:13px 16px;min-height:49px;font-weight:800;text-align:center}.primary{background:var(--red);color:white}.navy{background:var(--blue);color:white}.outline{background:white;color:var(--blue);border:1.5px solid #b9c9db}.full{width:100%}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row>*{flex:1;min-width:130px}.linklike{background:none;border:0;color:var(--blue2);text-decoration:underline;padding:0;min-height:0;font-weight:700}.hidden{display:none!important}.message{min-height:22px;font-size:13px;color:#a33e34;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.status{font-size:12px;background:#e6f4e8;color:#21623b;padding:8px 11px;border-radius:100px;font-weight:750}.preview{width:100%;max-height:300px;object-fit:contain;background:#edf2f7;border:1px solid var(--line);border-radius:12px;margin:12px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.controls input[type=range]{padding:0;accent-color:var(--red)}.controls label{margin-top:0}.info{margin-top:20px;padding:13px 17px;background:#eaf1f8;border-left:4px solid #6f94bf;border-radius:7px;font-size:13px}.danger{color:#aa423a}.subtle{font-size:12px;color:#748398}.top-exit{border:1px solid #ffffff70;background:transparent;color:#fff;padding:8px 12px;min-height:38px}.foot{text-align:center;color:#8190a2;font-size:12px;padding:18px}.select-note{font-size:13px;color:#506d90}.voice-choice{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:10px 0;cursor:pointer}.voice-choice input{width:auto;accent-color:var(--red)}.ocr-para{display:block;width:100%;text-align:left;background:#f4f8fc;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;font:inherit;font-size:17px;line-height:1.55;color:var(--ink);cursor:pointer}.ocr-para:active{background:#e2edf8}.loader{display:none}.loader.show{display:block}.switch{display:flex;align-items:center;gap:9px;font-size:13px}.switch input{width:auto} @media(max-width:740px){.shell{margin:20px auto}.login{margin:18px auto}.panel{padding:19px}.grid,.controls{grid-template-columns:1fr}.reader-header{align-items:flex-start;flex-direction:column}.brand strong{font-size:17px}textarea{min-height:210px}header{padding:12px 14px}}
 </style></head><body>
 <header><div class="brand"><span class="mark">RTM</span><div><strong>Read To Me</strong><small>Learning Support</small></div></div><button id="exit" class="top-exit hidden" type="button">Sign out</button></header>
 <main class="shell">
-<section id="login" class="login"><div class="panel"><p class="eyebrow">Welcome to RTM</p><h1>Reading made easier.</h1><p class="muted">Sign in to listen to words from a photo or text.</p><div class="tabs"><button id="studentTab" class="tab active" type="button">Student access</button><button id="adminTab" class="tab" type="button">Administrator</button></div><form id="loginForm"><div id="adminNameWrap" class="hidden"><label for="adminName">Administrator name</label><input id="adminName" autocomplete="username" placeholder="Administrator"></div><label id="codeLabel" for="accessCode">Student access code</label><input id="accessCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter your code" required><button class="primary full" style="margin-top:18px" type="submit">Continue →</button><p id="loginMsg" class="message" role="status"></p></form><div class="demo"><b>Testing access — no account needed</b>Student demo code: <span class="code">DEMO2026</span><br>Admin demo name: <span class="code">ADMIN</span><br>Admin demo code: <span class="code">ADMINDEMO2026</span><p class="subtle">These codes are public demonstrations, not secure exam logins.</p></div></div></section>
-<section id="reader" class="hidden"><div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label class="upload navy" for="cameraInput">📷 Take photo</label><label class="upload outline" for="fileInput">＋ Choose image</label></div><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><p class="select-note">After recognition, check the text and select only the part you want to hear.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label for="voice">Voice from your device / browser</label><select id="voice"><option value="">Device default voice</option></select><p class="hint">The available voices depend on your phone and browser. No separate microphone permission is needed for speaking text aloud.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only.</b> This app reads text without providing answers. A browser cannot lock down other apps or guarantee detection of cheating; only use it in formal assessments with the relevant approval and invigilation arrangements.</div></section>
-<section id="admin" class="hidden"><div class="reader-header"><div><p class="eyebrow">Administrator preview</p><h1>Access code manager</h1><p class="muted">Create two-hour demonstration codes for this browser.</p></div><span class="pill">LOCAL DEMO ONLY</span></div><div class="panel"><h2>Create a learner code</h2><form id="createCode" class="admin-form"><div><label for="learnerName">Learner name or ID</label><input id="learnerName" placeholder="e.g. Learner 1" required maxlength="60"></div><div><label for="duration">Expires after</label><select id="duration"><option value="120">2 hours</option></select></div><button class="primary" type="submit">Generate code</button></form><p id="adminMsg" class="message" role="status"></p><h2>Codes on this device</h2><div id="codeList"></div><p class="hint">A code becomes used when a student signs in, and the session ends on sign-out or detected page departure. The code cannot be reused. Codes generated here are stored only in this browser and <b>will not work on a different phone</b>.</p></div></section>
+<section id="login" class="login"><div class="panel"><p class="eyebrow">Tutor lock</p><h1 id="lockTitle">Locked.</h1><p class="muted" id="lockText">This device is locked for reading. Ask your tutor to unlock it.</p><div id="pinSetup" class="hidden"><p class="muted">First run: choose a tutor PIN. Only the tutor knows it. It is stored only on this device — never in the code, and never online.</p><label for="pinNew">Tutor PIN (4 or more numbers)</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="off" placeholder="Choose a PIN"><label for="pinNew2">Repeat tutor PIN</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat the PIN"><button id="setPinBtn" class="primary full" style="margin-top:18px" type="button">Set tutor PIN →</button></div><div id="pinUnlock"><form id="unlockForm"><label for="pinEntry">Tutor PIN</label><input id="pinEntry" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN" required><div class="button-row" style="margin-top:18px"><button class="primary" type="submit">Unlock for student →</button><button id="tutorSettingsBtn" class="navy" type="button">Tutor settings</button></div><p id="loginMsg" class="message" role="status"></p></form></div><p class="subtle" style="margin-top:18px">Tutor lock · The PIN is stored only on this device. If you leave this page, the session ends and only the tutor can unlock it again.</p></div></section>
+
+<section id="reader" class="hidden"><div id="endSessionPanel" class="panel hidden" style="margin-bottom:18px"><h2>Tutor: end this session</h2><p class="muted">Enter the tutor PIN to end the student's session and lock the device.</p><label for="endPin">Tutor PIN</label><input id="endPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN"><div class="button-row" style="margin-top:12px"><button id="endSessionConfirm" class="primary" type="button">End session &amp; lock</button><button id="endSessionCancel" class="outline" type="button">Cancel</button></div><p id="endPinMsg" class="message" role="status"></p></div>
+<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
+<section id="admin" class="hidden"><div class="reader-header"><div><p class="eyebrow">Tutor settings</p><h1>Tutor settings</h1><p class="muted">Change the tutor PIN for this device.</p></div></div><div class="panel"><h2>Change tutor PIN</h2><form id="changePinForm"><label for="pinCurrent">Current tutor PIN</label><input id="pinCurrent" type="password" inputmode="numeric" autocomplete="off" placeholder="Current PIN" required><label for="pinChangeNew">New tutor PIN (4 or more numbers)</label><input id="pinChangeNew" type="password" inputmode="numeric" autocomplete="off" placeholder="New PIN" required><label for="pinChangeNew2">Repeat new tutor PIN</label><input id="pinChangeNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat new PIN" required><button class="primary" style="margin-top:12px" type="submit">Change PIN</button><p id="pinMsg" class="message" role="status"></p></form>
+<p class="hint">The PIN is stored only on this device. If you forget it, clear the site's website data in the browser settings and the first-run PIN setup appears again.</p>
+</div></section>
 </main><footer class="foot">RTM · Read To Me · Learning Support</footer>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id);let mode='student',role=null,session=null,voices=[],selectedVoice='',ocrBusy=false;const storeKey='rtm-fresh-local-codes-v1';
-function getCodes(){try{return JSON.parse(localStorage.getItem(storeKey)||'[]')}catch{return []}}
-function saveCodes(c){localStorage.setItem(storeKey,JSON.stringify(c))}
-function setScreen(id){for(const name of ['login','reader','admin'])$(name).classList.toggle('hidden',name!==id);$('exit').classList.toggle('hidden',id==='login')}
-function setMode(m){mode=m;$('studentTab').classList.toggle('active',m==='student');$('adminTab').classList.toggle('active',m==='admin');$('adminNameWrap').classList.toggle('hidden',m!=='admin');$('codeLabel').textContent=m==='admin'?'Administrator access code':'Student access code';$('accessCode').value='';$('loginMsg').textContent=''}
-$('studentTab').onclick=()=>setMode('student');$('adminTab').onclick=()=>setMode('admin');
-$('loginForm').onsubmit=e=>{e.preventDefault();const code=$('accessCode').value.trim().toUpperCase();if(mode==='admin'){if($('adminName').value.trim().toUpperCase()==='ADMIN'&&code==='ADMINDEMO2026'){role='admin';session={};setScreen('admin');renderCodes()}else $('loginMsg').textContent='Incorrect demo administrator details.';return}
-if(code==='DEMO2026'){role='student';session={demo:true,until:Date.now()+7200000};setScreen('reader');return}
-const codes=getCodes(),found=codes.find(c=>c.code===code);if(!found||found.used||found.expires<=Date.now()){$('loginMsg').textContent='Code not found, expired or already used on this browser.';return}found.used=true;saveCodes(codes);role='student';session={demo:false,until:found.expires};setScreen('reader')};
-function logout(reason){if(!role)return;if('speechSynthesis'in window)speechSynthesis.cancel();role=null;session=null;$('words').value='';$('preview').classList.add('hidden');$('accessCode').value='';setScreen('login');$('loginMsg').textContent=reason||''}
-$('exit').onclick=()=>logout('You have signed out. A new one-time code is needed for another session.');
-// Best-effort exam interruption detection; browsers can suspend or kill pages without events.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&role==='student')logout('Your session ended when the page was left. Ask your tutor for a new code.')});
-window.addEventListener('pagehide',()=>{if(role==='student'){role=null;session=null}});
-setInterval(()=>{if(role==='student'&&session&&Date.now()>=session.until)logout('Your two-hour access has expired.')},15000);
-$('createCode').onsubmit=e=>{e.preventDefault();const name=$('learnerName').value.trim();if(!name)return;const random=new Uint8Array(6);if(!crypto?.getRandomValues){$('adminMsg').textContent='Secure random generation unavailable in this browser.';return}crypto.getRandomValues(random);const code='RTM-'+Array.from(random,b=>b.toString(36).padStart(2,'0')).join('').toUpperCase();const codes=getCodes();codes.unshift({name,code,expires:Date.now()+7200000,used:false});saveCodes(codes);$('learnerName').value='';$('adminMsg').textContent='New local demo code: '+code;renderCodes()};
-function renderCodes(){const list=$('codeList');list.replaceChildren();const codes=getCodes();if(!codes.length){list.textContent='No codes generated yet.';return}for(const c of codes){const row=document.createElement('div');row.className='row';const details=document.createElement('div');const title=document.createElement('strong');title.textContent=c.name+' — '+c.code;const sub=document.createElement('small');sub.textContent=(c.used?'Used':Date.now()>c.expires?'Expired':'Unused')+' · Expires '+new Date(c.expires).toLocaleString();details.append(title,sub);const remove=document.createElement('button');remove.className='outline danger';remove.textContent='Revoke';remove.onclick=()=>{saveCodes(getCodes().filter(x=>x.code!==c.code));renderCodes()};row.append(details,remove);list.append(row)}}
-function loadVoices(){if(!('speechSynthesis'in window))return;voices=speechSynthesis.getVoices();const v=$('voice'),prev=v.value;v.replaceChildren();const fallback=document.createElement('option');fallback.value='';fallback.textContent='Device default voice';v.append(fallback);for(const voice of voices){const opt=document.createElement('option');opt.value=voice.voiceURI;opt.textContent=voice.name+' · '+voice.lang;v.append(opt)}v.value=voices.some(x=>x.voiceURI===prev)?prev:''}
-if('speechSynthesis'in window){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices)}
+const $=id=>document.getElementById(id);
+let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,uiPickerOpen=false,pickerArmedAt=0;
+const pinKey='rtm-tutor-pin-v1';
+const voiceChoiceKey='rtm-voice-choice-v1';
+
+/* ---------- Tutor PIN: set by the tutor, stored only on this device, hashed ---------- */
+function bufToHex(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function fallbackHash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 'fb:'+(h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0')}
+async function hashPin(pin,salt){
+  const data=new TextEncoder().encode(salt+':'+pin);
+  try{if(window.crypto&&crypto.subtle&&crypto.subtle.digest){return bufToHex(await crypto.subtle.digest('SHA-256',data))}}catch(e){}
+  return fallbackHash(salt+':'+pin);
+}
+function newSalt(){const a=new Uint8Array(12);try{if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}}catch(e){}return 's'+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36)}
+function getPinRecord(){try{return JSON.parse(localStorage.getItem(pinKey)||'null')}catch(e){return null}}
+async function setPin(pin){const salt=newSalt();localStorage.setItem(pinKey,JSON.stringify({salt,hash:await hashPin(pin,salt)}))}
+async function checkPin(pin){const rec=getPinRecord();if(!rec||!rec.salt||!rec.hash)return false;return (await hashPin(pin,rec.salt))===rec.hash}
+
+/* ---------- Screens ---------- */
+function setScreen(id){for(const name of ['login','reader','admin'])$(name).classList.toggle('hidden',name!==id);$('exit').classList.toggle('hidden',id==='login');$('exit').textContent=id==='reader'?'Tutor: end session':id==='admin'?'Lock device':'Sign out'}
+function showLock(){
+  const hasPin=!!getPinRecord();
+  $('pinSetup').classList.toggle('hidden',hasPin);
+  $('pinUnlock').classList.toggle('hidden',!hasPin);
+  $('lockTitle').textContent=hasPin?'Locked.':'Set your tutor PIN.';
+  $('lockText').textContent=hasPin?'This device is locked for reading. Ask your tutor to unlock it.':'First run: choose a tutor PIN. Only the tutor knows it. It is stored only on this device — never in the code, and never online.';
+  $('loginMsg').textContent='';$('pinEntry').value='';
+}
+
+/* ---------- Tutor PIN setup (first run) ---------- */
+$('setPinBtn').onclick=async()=>{
+  const a=$('pinNew').value.trim(),b=$('pinNew2').value.trim();
+  if(!/^\d{4,}$/.test(a)){$('loginMsg').textContent='Choose a PIN of 4 or more numbers.';return}
+  if(a!==b){$('loginMsg').textContent='The two PINs do not match. Try again.';return}
+  await setPin(a);$('pinNew').value='';$('pinNew2').value='';showLock();
+  $('loginMsg').textContent='Tutor PIN set. Enter it to unlock for a student.';
+};
+
+/* ---------- Unlocking ---------- */
+async function startStudentSession(){
+  role='student';session={hadFullscreen:false};
+  $('endSessionPanel').classList.add('hidden');$('endPin').value='';$('endPinMsg').textContent='';
+  setScreen('reader');
+  try{
+    if(document.documentElement&&document.documentElement.requestFullscreen){
+      await document.documentElement.requestFullscreen();
+      if(session)session.hadFullscreen=true;
+    }
+  }catch(e){/* Fullscreen refused — leave detection still applies. */}
+}
+$('unlockForm').onsubmit=async e=>{e.preventDefault();const pin=$('pinEntry').value.trim();if(!pin)return;if(await checkPin(pin)){$('pinEntry').value='';$('loginMsg').textContent='';await startStudentSession()}else $('loginMsg').textContent='Incorrect tutor PIN.'};
+$('tutorSettingsBtn').onclick=async()=>{const pin=$('pinEntry').value.trim();if(!pin){$('loginMsg').textContent='Enter the tutor PIN first.';return}if(await checkPin(pin)){$('pinEntry').value='';role='admin';session=null;setScreen('admin')}else $('loginMsg').textContent='Incorrect tutor PIN.'};
+
+/* ---------- Ending a session (tutor PIN required) ---------- */
+function endStudentSession(reason){
+  if(role!=='student')return;
+  if('speechSynthesis'in window)speechSynthesis.cancel();
+  role=null;session=null;
+  $('words').value='';$('preview').classList.add('hidden');
+  $('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();
+  $('pinEntry').value='';
+  $('endSessionPanel').classList.add('hidden');$('endPin').value='';$('endPinMsg').textContent='';
+  if(document.fullscreenElement&&document.exitFullscreen){try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  setScreen('login');showLock();
+  $('loginMsg').textContent=reason||'Session ended — ask your tutor to unlock.';
+}
+function lockAdmin(){role=null;session=null;setScreen('login');showLock()}
+$('exit').onclick=()=>{
+  if(role==='admin'){lockAdmin();return}
+  if(role==='student'){$('endSessionPanel').classList.remove('hidden');$('endPin').focus();if($('endPin').scrollIntoView)$('endPin').scrollIntoView()}
+};
+$('endSessionConfirm').onclick=async()=>{
+  if(await checkPin($('endPin').value.trim())){endStudentSession('Session ended by your tutor. Ask your tutor to unlock for the next student.')}
+  else $('endPinMsg').textContent='Incorrect tutor PIN.';
+};
+$('endSessionCancel').onclick=()=>{$('endSessionPanel').classList.add('hidden');$('endPin').value='';$('endPinMsg').textContent=''};
+
+/* ---------- Leave detection: leaving ends the session and locks the student out ---------- */
+function guardFresh(){return uiPickerOpen&&(Date.now()-pickerArmedAt<5000)}
+function leaveDetected(){if(role==='student')endStudentSession('Session ended — you left the page. Ask your tutor to unlock.')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!guardFresh())leaveDetected()});
+window.addEventListener('pagehide',()=>{if(role==='student'){if('speechSynthesis'in window)speechSynthesis.cancel();role=null;session=null}});
+window.addEventListener('blur',()=>{if(guardFresh())return;leaveDetected()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&role==='student'&&session&&session.hadFullscreen)leaveDetected()});
+window.addEventListener('beforeunload',e=>{if(role==='student'){e.preventDefault();e.returnValue=''}});
+
+/* The photo picker is a system sheet: opening it can briefly blur the page,
+   so a tap on those controls arms a short guard. The guard only lasts
+   5 seconds and is cleared as soon as the picker closes or the page
+   regains focus, so it cannot be used to leave the page unnoticed. */
+function armPickerGuard(){uiPickerOpen=true;pickerArmedAt=Date.now()}
+function disarmPickerGuard(){uiPickerOpen=false}
+for(const id of ['cameraLabel','fileLabel']){$(id).addEventListener('pointerdown',armPickerGuard);$(id).addEventListener('click',armPickerGuard)}
+for(const id of ['cameraInput','fileInput']){$(id).addEventListener('change',()=>setTimeout(disarmPickerGuard,500))}
+window.addEventListener('focus',()=>setTimeout(disarmPickerGuard,300));
+
+/* ---------- Admin: change tutor PIN ---------- */
+$('changePinForm').onsubmit=async e=>{e.preventDefault();
+  const cur=$('pinCurrent').value.trim(),a=$('pinChangeNew').value.trim(),b=$('pinChangeNew2').value.trim();
+  if(!(await checkPin(cur))){$('pinMsg').textContent='Current PIN is incorrect.';return}
+  if(!/^\d{4,}$/.test(a)){$('pinMsg').textContent='Choose a new PIN of 4 or more numbers.';return}
+  if(a!==b){$('pinMsg').textContent='The two new PINs do not match.';return}
+  await setPin(a);$('pinCurrent').value='';$('pinChangeNew').value='';$('pinChangeNew2').value='';$('pinMsg').textContent='Tutor PIN changed.';
+};
+
+/* ---------- Reading: female / male voice choice, speech, photo OCR ---------- */
+/* The browser only offers whatever voices the phone has installed, so the
+   app picks the best female and male match by voice name. Names vary by
+   phone: Google Text-to-Speech on Android uses "Google UK English
+   Female/Male" (and US equivalents); other phones use names like Samantha,
+   Zira, Karen, David, Daniel or Guy. If a phone has no clearly female or
+   male voice, the two most distinct English voices are used instead and
+   labelled honestly as Voice 1 / Voice 2. If the phone has only one
+   English voice, both choices use it and a note says so. */
+const FEMALE_NAME=/female|woman|girl|samantha|zira|karen|moira|tessa|fiona|\baria\b|jenny|sonia|susan|allison|\bava\b|emma|olivia|sophia|lily|\bmia\b|isabella/i;
+const MALE_NAME=/\bmale\b|\bman\b|david|daniel|\bmark\b|\bguy\b|ryan|james|john|robert|michael|george|thomas|\balex\b|fred|brian|kevin|jason|matthew/i;
+function pickVoices(list){
+  const en=(list||[]).filter(v=>/^en/i.test(v.lang||''));
+  femaleVoice=null;maleVoice=null;femaleLabel='Female voice';maleLabel='Male voice';
+  if(!en.length)return;
+  const femaleFound=en.find(v=>FEMALE_NAME.test(v.name||''));
+  const maleFound=en.find(v=>MALE_NAME.test(v.name||''));
+  femaleVoice=femaleFound||en[0];
+  maleVoice=maleFound||en.find(v=>v!==femaleVoice)||femaleVoice;
+  if(!femaleFound)femaleLabel='Voice 1';
+  if(!maleFound)maleLabel='Voice 2';
+}
+function updateVoiceNote(){
+  const enCount=voices.filter(v=>/^en/i.test(v.lang||'')).length;
+  let note='The voices come from your phone. If a voice is missing, add more in your phone\'s text-to-speech settings.';
+  if(!enCount)note='No English voice found on this phone — add one in your phone\'s text-to-speech settings.';
+  else if(enCount===1)note='Your phone only has one voice installed — add more in your phone\'s text-to-speech settings.';
+  $('voiceNote').textContent=note;
+}
+function saveVoiceChoice(){try{localStorage.setItem(voiceChoiceKey,voiceChoice)}catch(e){}}
+function loadVoices(){
+  if(!('speechSynthesis'in window))return;
+  voices=speechSynthesis.getVoices()||[];
+  pickVoices(voices);
+  let saved='female';try{saved=localStorage.getItem(voiceChoiceKey)||'female'}catch(e){}
+  voiceChoice=(saved==='male')?'male':'female';
+  $('voiceFemale').checked=voiceChoice==='female';
+  $('voiceMale').checked=voiceChoice==='male';
+  $('voiceFemaleLabel').textContent=femaleLabel;
+  $('voiceMaleLabel').textContent=maleLabel;
+  updateVoiceNote();
+}
+function getChosenVoice(){return voiceChoice==='male'?maleVoice:femaleVoice}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',loadVoices)}
+$('voiceFemale').addEventListener('change',()=>{voiceChoice='female';saveVoiceChoice()});
+$('voiceMale').addEventListener('change',()=>{voiceChoice='male';saveVoiceChoice()});
 $('speed').oninput=()=>$('speedText').textContent=Number($('speed').value).toFixed(2)+'×';
-function speak(t){if(!role||role!=='student')return;if(!('speechSynthesis'in window)){$('speechMsg').textContent='Speech is unavailable in this browser.';return}t=t.trim();if(!t){$('speechMsg').textContent='Add or select some text first.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=Number($('speed').value);const chosen=voices.find(x=>x.voiceURI===$('voice').value);if(chosen)u.voice=chosen;u.onstart=()=>$('speechMsg').textContent='Reading aloud…';u.onend=()=>$('speechMsg').textContent='Finished reading.';u.onerror=()=>$('speechMsg').textContent='Speech could not finish. Try another voice.';speechSynthesis.speak(u)}
+function speak(t){if(!role||role!=='student')return;if(!('speechSynthesis'in window)){$('speechMsg').textContent='Speech is unavailable in this browser.';return}t=t.trim();if(!t){$('speechMsg').textContent='Add or select some text first.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=Number($('speed').value);const chosen=getChosenVoice();if(chosen)u.voice=chosen;u.onstart=()=>$('speechMsg').textContent='Reading aloud…';u.onend=()=>$('speechMsg').textContent='Finished reading.';u.onerror=()=>$('speechMsg').textContent='Speech could not finish. Try another voice.';speechSynthesis.speak(u)}
 $('readAll').onclick=()=>speak($('words').value);$('readSelected').onclick=()=>{const el=$('words');const t=el.value.slice(el.selectionStart,el.selectionEnd);if(!t.trim()){$('speechMsg').textContent='Highlight the words you want to hear first, or choose Read all.';return}speak(t)};$('stop').onclick=()=>{if("speechSynthesis" in window) speechSynthesis.cancel();$('speechMsg').textContent='Stopped.'};$('clear').onclick=()=>{if("speechSynthesis" in window) speechSynthesis.cancel();$('words').value='';$('words').focus();$('speechMsg').textContent='Text cleared.'};$('testVoice').onclick=()=>speak('Hello. This is your reading voice.');
-async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const result=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'}});const text=result.data.text.trim();$('words').value=text;$('ocrMsg').textContent=text?'Text found. Please check the words, then select what you want to hear.':'No readable text found. Try a clearer, brighter photo.'}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
-for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{const f=e.target.files?.[0];if(f)readImage(f);e.target.value='' });
-setScreen('login');
+/* Tidy OCR text: trim each line, drop empty lines, keep the reading order. */
+function tidyOcrText(raw){
+  return (raw||'').split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>l.length>0);
+}
+function showOcrParagraphs(paras){
+  const list=$('ocrList');list.replaceChildren();
+  for(const p of paras){
+    const b=document.createElement('button');b.type='button';b.className='ocr-para';b.textContent=p;
+    b.onclick=()=>speak(p);list.append(b);
+  }
+  $('ocrResult').classList.remove('hidden');
+}
+$('readOcrAll').onclick=()=>{
+  const paras=Array.from($('ocrList').children).map(el=>el.textContent);
+  if(!paras.length){$('ocrMsg').textContent='Take a photo first, then the words will appear here.';return}
+  speak(paras.join(' '));
+};
+async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const result=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'}});const paras=tidyOcrText(result.data.text);const readable=paras.join(' ').replace(/[^A-Za-z0-9]/g,'');if(!paras.length||readable.length<3){$('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();$('ocrMsg').textContent='I couldn\'t read much from that photo — try again with better light, closer in.';return}$('ocrMsg').textContent='Text found. Tap a paragraph to hear just that bit, or read it all.';showOcrParagraphs(paras);speak(paras.join(' '))}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
+for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)readImage(f);e.target.value='' });
+setScreen('login');showLock();
 })();
+
 </script></body></html>
