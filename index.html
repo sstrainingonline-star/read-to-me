@@ -2,13 +2,26 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183456"><title>RTM — Read To Me | Learning Support</title>
 <style>
 :root{--blue:#183456;--blue2:#284d79;--red:#e56c5a;--cream:#fff8ed;--ink:#1b3553;--muted:#65788e;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:var(--blue);color:#fff;padding:14px max(18px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#fff2e9;color:var(--blue);border-radius:13px;padding:9px 12px;font-weight:900;font-size:18px}.brand strong{display:block;font-size:19px;line-height:1.15}.brand small{font-size:12px;color:#d9e6f5}.shell{max-width:1060px;margin:30px auto;padding:0 16px}.login{max-width:480px;margin:42px auto}.panel{background:#fff;border:1px solid #e8e4df;border-radius:20px;padding:26px;box-shadow:0 12px 30px #122e4a12}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#65809f;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;margin:0 0 12px;letter-spacing:-.8px}h2{font-size:22px;margin:0 0 12px}p{margin:8px 0 16px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}label{display:block;font-weight:750;font-size:14px;margin:15px 0 7px}input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:13px;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:3px solid #c4dcf5;border-color:#5384b8}textarea{min-height:240px;resize:vertical;line-height:1.6;font-size:22px}button,.upload{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:13px 16px;min-height:49px;font-weight:800;text-align:center}.primary{background:var(--red);color:white}.navy{background:var(--blue);color:white}.outline{background:white;color:var(--blue);border:1.5px solid #b9c9db}.full{width:100%}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row>*{flex:1;min-width:130px}.linklike{background:none;border:0;color:var(--blue2);text-decoration:underline;padding:0;min-height:0;font-weight:700}.hidden{display:none!important}.message{min-height:22px;font-size:13px;color:#a33e34;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.status{font-size:12px;background:#e6f4e8;color:#21623b;padding:8px 11px;border-radius:100px;font-weight:750}.preview{width:100%;max-height:300px;object-fit:contain;background:#edf2f7;border:1px solid var(--line);border-radius:12px;margin:12px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.controls input[type=range]{padding:0;accent-color:var(--red)}.controls label{margin-top:0}.info{margin-top:20px;padding:13px 17px;background:#eaf1f8;border-left:4px solid #6f94bf;border-radius:7px;font-size:13px}.danger{color:#aa423a}.subtle{font-size:12px;color:#748398}.top-exit{border:1px solid #ffffff70;background:transparent;color:#fff;padding:8px 12px;min-height:38px}.foot{text-align:center;color:#8190a2;font-size:12px;padding:18px}.select-note{font-size:13px;color:#506d90}.voice-choice{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:10px 0;cursor:pointer}.voice-choice input{width:auto;accent-color:var(--red)}.ocr-para{display:block;width:100%;text-align:left;background:#f4f8fc;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;font:inherit;font-size:17px;line-height:1.55;color:var(--ink);cursor:pointer;white-space:pre-line}.ocr-para:active{background:#e2edf8}.loader{display:none}.loader.show{display:block}.switch{display:flex;align-items:center;gap:9px;font-size:13px}.switch input{width:auto} @media(max-width:740px){.shell{margin:20px auto}.login{margin:18px auto}.panel{padding:19px}.grid,.controls{grid-template-columns:1fr}.reader-header{align-items:flex-start;flex-direction:column}.brand strong{font-size:17px}textarea{min-height:210px}header{padding:12px 14px}}
+.crop-wrap{position:relative;max-width:640px;margin:14px auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.crop-wrap img{display:block;width:100%;height:auto;border-radius:12px;background:#edf2f7}
+.crop-box{position:absolute;border:3px solid var(--red);background:rgba(229,108,90,.07);cursor:move;touch-action:none}
+.crop-handle{position:absolute;width:30px;height:30px;background:#fff;border:2px solid var(--red);border-radius:50%;touch-action:none}
+.crop-handle[data-handle="nw"]{top:-15px;left:-15px;cursor:nwse-resize}
+.crop-handle[data-handle="ne"]{top:-15px;right:-15px;cursor:nesw-resize}
+.crop-handle[data-handle="sw"]{bottom:-15px;left:-15px;cursor:nesw-resize}
+.crop-handle[data-handle="se"]{bottom:-15px;right:-15px;cursor:nwse-resize}
+.crop-handle[data-handle="n"]{top:-15px;left:50%;margin-left:-15px;cursor:ns-resize}
+.crop-handle[data-handle="s"]{bottom:-15px;left:50%;margin-left:-15px;cursor:ns-resize}
+.crop-handle[data-handle="e"]{right:-15px;top:50%;margin-top:-15px;cursor:ew-resize}
+.crop-handle[data-handle="w"]{left:-15px;top:50%;margin-top:-15px;cursor:ew-resize}
 </style></head><body>
 <header><div class="brand"><span class="mark">RTM</span><div><strong>Read To Me</strong><small>Learning Support</small></div></div><button id="exit" class="top-exit hidden" type="button">Sign out</button></header>
 <main class="shell">
 <section id="login" class="login"><div class="panel"><p class="eyebrow">Tutor lock</p><h1 id="lockTitle">Locked.</h1><p class="muted" id="lockText">This device is locked for reading. Ask your tutor to unlock it.</p><div id="pinSetup" class="hidden"><p class="muted">First run: choose a tutor PIN. Only the tutor knows it. It is stored only on this device — never in the code, and never online.</p><label for="pinNew">Tutor PIN (4 or more numbers)</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="off" placeholder="Choose a PIN"><label for="pinNew2">Repeat tutor PIN</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat the PIN"><button id="setPinBtn" class="primary full" style="margin-top:18px" type="button">Set tutor PIN →</button></div><div id="pinUnlock"><form id="unlockForm"><label for="pinEntry">Tutor PIN</label><input id="pinEntry" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN" required><div class="button-row" style="margin-top:18px"><button class="primary" type="submit">Unlock for student →</button><button id="tutorSettingsBtn" class="navy" type="button">Tutor settings</button></div><p id="loginMsg" class="message" role="status"></p></form></div><p class="subtle" style="margin-top:18px">Tutor lock · The PIN is stored only on this device. If you leave this page, the session ends and only the tutor can unlock it again.</p></div></section>
 
 <section id="reader" class="hidden"><div id="endSessionPanel" class="panel hidden" style="margin-bottom:18px"><h2>Tutor: end this session</h2><p class="muted">Enter the tutor PIN to end the student's session and lock the device.</p><label for="endPin">Tutor PIN</label><input id="endPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN"><div class="button-row" style="margin-top:12px"><button id="endSessionConfirm" class="primary" type="button">End session &amp; lock</button><button id="endSessionCancel" class="outline" type="button">Cancel</button></div><p id="endPinMsg" class="message" role="status"></p></div>
-<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><p class="hint" id="screenTip">Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.</p><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
+<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><p class="hint" id="screenTip">Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.</p><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p><label for="voiceSelect">Or choose a voice yourself</label><select id="voiceSelect"><option value="">Use the choice above</option></select><p class="hint">Pick a voice by name — this overrides the two choices above. Useful if the phone's male voice has a name the app does not recognise.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
+<section id="crop" class="hidden"><div class="reader-header"><div><p class="eyebrow">Step 1 — choose the part</p><h1>Choose the part to read</h1><p class="muted">Drag the red box over the question. Only that part will be read.</p></div></div><div class="panel"><div id="cropWrap" class="crop-wrap"><img id="cropImg" alt="Photo to crop"><div id="cropBox" class="crop-box"><div id="cropHandle-nw" class="crop-handle" data-handle="nw"></div><div id="cropHandle-n" class="crop-handle" data-handle="n"></div><div id="cropHandle-ne" class="crop-handle" data-handle="ne"></div><div id="cropHandle-e" class="crop-handle" data-handle="e"></div><div id="cropHandle-se" class="crop-handle" data-handle="se"></div><div id="cropHandle-s" class="crop-handle" data-handle="s"></div><div id="cropHandle-sw" class="crop-handle" data-handle="sw"></div><div id="cropHandle-w" class="crop-handle" data-handle="w"></div></div></div><p id="cropMsg" class="message" role="status"></p><div class="button-row"><button id="readCropBtn" class="primary" type="button">Read this part</button><button id="readWholeBtn" class="navy" type="button">Read the whole photo</button></div><p style="margin-top:12px"><button id="cropCancelBtn" class="linklike" type="button">Choose a different photo</button></p><p class="hint">A wide photo of a screen reads badly — cropping to just the question fixes it. A screenshot reads best of all.</p></div></section>
 <section id="admin" class="hidden"><div class="reader-header"><div><p class="eyebrow">Tutor settings</p><h1>Tutor settings</h1><p class="muted">Change the tutor PIN for this device.</p></div></div><div class="panel"><h2>Change tutor PIN</h2><form id="changePinForm"><label for="pinCurrent">Current tutor PIN</label><input id="pinCurrent" type="password" inputmode="numeric" autocomplete="off" placeholder="Current PIN" required><label for="pinChangeNew">New tutor PIN (4 or more numbers)</label><input id="pinChangeNew" type="password" inputmode="numeric" autocomplete="off" placeholder="New PIN" required><label for="pinChangeNew2">Repeat new tutor PIN</label><input id="pinChangeNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat new PIN" required><button class="primary" style="margin-top:12px" type="submit">Change PIN</button><p id="pinMsg" class="message" role="status"></p></form>
 <p class="hint">The PIN is stored only on this device. If you forget it, clear the site's website data in the browser settings and the first-run PIN setup appears again.</p>
 </div></section>
@@ -16,9 +29,10 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,pickerPending=false,pickerArmedAt=0,pickerSafetyTimer=null,pickerChangeSeenAt=0,speakToken=0,speakQueue=[],lastOcrBlocks=null;
+let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,pickerPending=false,pickerArmedAt=0,pickerSafetyTimer=null,pickerPhotoChosen=false,manualVoiceURI=null,voicesSettled=false,speakToken=0,speakQueue=[],lastOcrBlocks=null,cropRegion={x:0.15,y:0.25,w:0.7,h:0.5},pendingPhotoFile=null,pendingPhotoUrl=null;
 const pinKey='rtm-tutor-pin-v1';
 const voiceChoiceKey='rtm-voice-choice-v1';
+const manualVoiceKey='rtm-voice-manual-v1';
 
 /* ---------- Tutor PIN: set by the tutor, stored only on this device, hashed ---------- */
 function bufToHex(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -34,7 +48,7 @@ async function setPin(pin){const salt=newSalt();localStorage.setItem(pinKey,JSON
 async function checkPin(pin){const rec=getPinRecord();if(!rec||!rec.salt||!rec.hash)return false;return (await hashPin(pin,rec.salt))===rec.hash}
 
 /* ---------- Screens ---------- */
-function setScreen(id){for(const name of ['login','reader','admin'])$(name).classList.toggle('hidden',name!==id);$('exit').classList.toggle('hidden',id==='login');$('exit').textContent=id==='reader'?'Tutor: end session':id==='admin'?'Lock device':'Sign out'}
+function setScreen(id){for(const name of ['login','reader','admin','crop'])$(name).classList.toggle('hidden',name!==id);$('exit').classList.toggle('hidden',id==='login');$('exit').textContent=(id==='reader'||id==='crop')?'Tutor: end session':id==='admin'?'Lock device':'Sign out'}
 function showLock(){
   const hasPin=!!getPinRecord();
   $('pinSetup').classList.toggle('hidden',hasPin);
@@ -74,7 +88,7 @@ function endStudentSession(reason){
   stopSpeaking();
   role=null;session=null;
   $('words').value='';$('preview').classList.add('hidden');
-  $('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;
+  $('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;$('crop').classList.add('hidden');pendingPhotoFile=null;if(pendingPhotoUrl){URL.revokeObjectURL(pendingPhotoUrl);pendingPhotoUrl=null}clearPicker();
   $('pinEntry').value='';
   $('endSessionPanel').classList.add('hidden');$('endPin').value='';$('endPinMsg').textContent='';
   if(document.fullscreenElement&&document.exitFullscreen){try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
@@ -84,7 +98,7 @@ function endStudentSession(reason){
 function lockAdmin(){role=null;session=null;setScreen('login');showLock()}
 $('exit').onclick=()=>{
   if(role==='admin'){lockAdmin();return}
-  if(role==='student'){$('endSessionPanel').classList.remove('hidden');$('endPin').focus();if($('endPin').scrollIntoView)$('endPin').scrollIntoView()}
+  if(role==='student'){if(!$('crop').classList.contains('hidden'))setScreen('reader');$('endSessionPanel').classList.remove('hidden');$('endPin').focus();if($('endPin').scrollIntoView)$('endPin').scrollIntoView()}
 };
 $('endSessionConfirm').onclick=async()=>{
   if(await checkPin($('endPin').value.trim())){endStudentSession('Session ended by your tutor. Ask your tutor to unlock for the next student.')}
@@ -115,8 +129,8 @@ function schedulePickerSafety(delay){
     if(!checkPickerSafety(Date.now()))schedulePickerSafety(30000);
   },typeof delay==='number'?delay:180000);
 }
-function armPicker(){pickerPending=true;pickerArmedAt=Date.now();schedulePickerSafety(180000)}
-function clearPicker(){pickerPending=false;pickerArmedAt=0;if(pickerSafetyTimer){clearTimeout(pickerSafetyTimer);pickerSafetyTimer=null}}
+function armPicker(){pickerPending=true;pickerPhotoChosen=false;pickerArmedAt=Date.now();schedulePickerSafety(180000)}
+function clearPicker(){pickerPending=false;pickerPhotoChosen=false;pickerArmedAt=0;if(pickerSafetyTimer){clearTimeout(pickerSafetyTimer);pickerSafetyTimer=null}}
 function pickerState(){return {pending:pickerPending,armedAt:pickerArmedAt}}
 function leaveDetected(){if(pickerPending)return;if(role==='student')endStudentSession('Session ended — you left the page. Ask your tutor to unlock.')}
 document.addEventListener('visibilitychange',()=>{
@@ -132,7 +146,7 @@ window.addEventListener('beforeunload',e=>{if(role==='student'){e.preventDefault
    for the whole camera trip, so a tap on those controls sets picker
    pending (see above). It clears when a photo is chosen, when the picker
    is dismissed, or when the page regains focus with no photo chosen. */
-function notePickerChange(){pickerChangeSeenAt=Date.now();clearPicker()}
+function notePickerChange(){pickerPhotoChosen=true}
 for(const id of ['cameraLabel','fileLabel']){$(id).addEventListener('pointerdown',armPicker);$(id).addEventListener('click',armPicker)}
 for(const id of ['cameraInput','fileInput']){
   $(id).addEventListener('click',armPicker);
@@ -141,7 +155,7 @@ for(const id of ['cameraInput','fileInput']){
 window.addEventListener('focus',()=>{
   const focusedAt=Date.now();
   checkPickerSafety(focusedAt);
-  setTimeout(()=>{if(pickerPending&&pickerChangeSeenAt<focusedAt)clearPicker()},500);
+  setTimeout(()=>{if(pickerPending&&!pickerPhotoChosen)clearPicker()},500);
 });
 
 /* ---------- Admin: change tutor PIN ---------- */
@@ -164,28 +178,67 @@ $('changePinForm').onsubmit=async e=>{e.preventDefault();
    English voice, both choices use it and a note says so. */
 const FEMALE_NAME=/female|woman|girl|samantha|zira|karen|moira|tessa|fiona|\baria\b|jenny|sonia|susan|allison|\bava\b|emma|olivia|sophia|lily|\bmia\b|isabella/i;
 const MALE_NAME=/\bmale\b|\bman\b|david|daniel|\bmark\b|\bguy\b|ryan|james|john|robert|michael|george|thomas|\balex\b|fred|brian|kevin|jason|matthew/i;
+/* Google-style voices sometimes encode gender in a variant letter instead
+   of a word: Standard-B, Wavenet-D and Neural2-B are male voices, while
+   Standard-A, Wavenet-C and Neural2-A are female. These are only used
+   when the name has no explicit female or male word in it. */
+const FEMALE_VARIANT=/(standard|wavenet|neural2)[-\s]?[ac]\b/i;
+const MALE_VARIANT=/(standard|wavenet|neural2)[-\s]?[bd]\b/i;
+function voiceGender(v){
+  const name=(v&&v.name)||'';
+  if(FEMALE_NAME.test(name))return 'female';
+  if(MALE_NAME.test(name))return 'male';
+  if(FEMALE_VARIANT.test(name))return 'female';
+  if(MALE_VARIANT.test(name))return 'male';
+  return null;
+}
+/* Pick the female and male voices from the phone's English voices. A
+   voice is only ever offered as female or male when its name says so —
+   the app never silently hands a female voice to the male choice. If no
+   male-named voice is found, the male choice says so honestly and reads
+   with the phone's default voice; the same goes for the female choice.
+   The one exception is a phone with no gendered voice names at all: then
+   the two most distinct English voices are offered as Voice 1 and
+   Voice 2, as before — unless the tutor has picked a voice by name in
+   the dropdown, in which case the radios keep plain labels. */
 function pickVoices(list){
   const en=(list||[]).filter(v=>/^en/i.test(v.lang||''));
   femaleVoice=null;maleVoice=null;femaleLabel='Female voice';maleLabel='Male voice';
   if(!en.length)return;
-  const femaleFound=en.find(v=>FEMALE_NAME.test(v.name||''));
-  const maleFound=en.find(v=>MALE_NAME.test(v.name||''));
-  femaleVoice=femaleFound||en[0];
-  maleVoice=maleFound||en.find(v=>v!==femaleVoice)||femaleVoice;
-  if(!femaleFound)femaleLabel='Voice 1';
-  if(!maleFound)maleLabel='Voice 2';
+  const femaleFound=en.find(v=>voiceGender(v)==='female');
+  const maleFound=en.find(v=>voiceGender(v)==='male');
+  if(femaleFound){femaleVoice=femaleFound;femaleLabel='Female voice — '+femaleFound.name}
+  if(maleFound){maleVoice=maleFound;maleLabel='Male voice — '+maleFound.name}
+  if(!femaleFound&&!maleFound){
+    if(manualVoiceURI){
+      femaleLabel='Female voice';maleLabel='Male voice';
+    }else{
+      femaleVoice=en[0];maleVoice=en.find(v=>v!==femaleVoice)||femaleVoice;
+      femaleLabel='Voice 1';maleLabel='Voice 2';
+    }
+  }else{
+    if(!femaleFound)femaleLabel='Female voice — not found on this phone';
+    if(!maleFound)maleLabel='Male voice — not found on this phone';
+  }
 }
 function updateVoiceNote(){
   const enCount=voices.filter(v=>/^en/i.test(v.lang||'')).length;
-  let note='The voices come from your phone. If a voice is missing, add more in your phone\'s text-to-speech settings.';
-  if(!enCount)note='No English voice found on this phone — add one in your phone\'s text-to-speech settings.';
+  let note;
+  if(!voices.length)note=voicesSettled?'No English voice found on this phone — add one in your phone\'s text-to-speech settings.':'Loading voices…';
+  else if(!enCount)note='No English voice found on this phone — add one in your phone\'s text-to-speech settings.';
   else if(enCount===1)note='Your phone only has one voice installed — add more in your phone\'s text-to-speech settings.';
+  else note='The voices come from your phone. If a voice is missing, add more in your phone\'s text-to-speech settings.';
+  if(enCount>0){
+    if(!maleVoice)note+=' No male voice was found on this phone. To add one, install a male voice in the phone\'s text-to-speech settings (for example, "Google UK English Male"). If you choose the male voice anyway, the phone\'s default voice is used instead.';
+    if(!femaleVoice)note+=' No female voice was found on this phone. To add one, install a female voice in the phone\'s text-to-speech settings (for example, "Google UK English Female"). If you choose the female voice anyway, the phone\'s default voice is used instead.';
+  }
   $('voiceNote').textContent=note;
 }
 function saveVoiceChoice(){try{localStorage.setItem(voiceChoiceKey,voiceChoice)}catch(e){}}
 function loadVoices(){
   if(!('speechSynthesis'in window))return;
   voices=speechSynthesis.getVoices()||[];
+  try{manualVoiceURI=localStorage.getItem(manualVoiceKey)||null}catch(e){manualVoiceURI=null}
   pickVoices(voices);
   let saved='female';try{saved=localStorage.getItem(voiceChoiceKey)||'female'}catch(e){}
   voiceChoice=(saved==='male')?'male':'female';
@@ -194,11 +247,46 @@ function loadVoices(){
   $('voiceFemaleLabel').textContent=femaleLabel;
   $('voiceMaleLabel').textContent=maleLabel;
   updateVoiceNote();
+  rebuildVoiceSelect();
 }
-function getChosenVoice(){return voiceChoice==='male'?maleVoice:femaleVoice}
-if('speechSynthesis'in window){loadVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',loadVoices)}
+function getChosenVoice(){
+  if(manualVoiceURI){
+    const manual=voices.find(v=>(v.voiceURI||v.name)===manualVoiceURI);
+    if(manual)return manual;
+  }
+  return voiceChoice==='male'?maleVoice:femaleVoice;
+}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{voicesSettled=true;loadVoices()})}
 $('voiceFemale').addEventListener('change',()=>{voiceChoice='female';saveVoiceChoice()});
 $('voiceMale').addEventListener('change',()=>{voiceChoice='male';saveVoiceChoice()});
+/* Choose a voice by name: the dropdown lists every English voice on the
+   phone by its real name, so the tutor can pick the actual male voice
+   even when its name does not say so. The choice overrides the two
+   radios for reading and is remembered on the device. It refreshes
+   whenever the voice list changes. */
+function rebuildVoiceSelect(){
+  const sel=$('voiceSelect');
+  if(!sel)return;
+  sel.replaceChildren();
+  const def=document.createElement('option');
+  def.value='';def.textContent='Use the choice above';
+  sel.append(def);
+  const en=voices.filter(v=>/^en/i.test(v.lang||''));
+  for(const v of en){
+    const o=document.createElement('option');
+    o.value=v.voiceURI||v.name;
+    o.textContent=v.name||v.voiceURI||'Voice';
+    sel.append(o);
+  }
+  sel.value=manualVoiceURI||'';
+}
+$('voiceSelect').addEventListener('change',()=>{
+  manualVoiceURI=$('voiceSelect').value||null;
+  try{
+    if(manualVoiceURI)localStorage.setItem(manualVoiceKey,manualVoiceURI);
+    else localStorage.removeItem(manualVoiceKey);
+  }catch(e){}
+});
 $('speed').oninput=()=>$('speedText').textContent=Number($('speed').value).toFixed(2)+'×';
 /* Speak a list of parts in order, with a short pause between parts, so a
    question is read and then each option in turn, as whole sentences.
@@ -227,7 +315,10 @@ function speakParts(parts){
   };
   next();
 }
-function speak(t){speakParts([t])}
+function speak(t){
+  const ep=emailSpokenParts(t);
+  if(ep&&ep.length)speakParts(ep);else speakParts([t]);
+}
 $('readAll').onclick=()=>speak($('words').value);$('readSelected').onclick=()=>{const el=$('words');const t=el.value.slice(el.selectionStart,el.selectionEnd);if(!t.trim()){$('speechMsg').textContent='Highlight the words you want to hear first, or choose Read all.';return}speak(t)};$('stop').onclick=()=>{stopSpeaking();$('speechMsg').textContent='Stopped.'};$('clear').onclick=()=>{stopSpeaking();$('words').value='';$('words').focus();$('speechMsg').textContent='Text cleared.'};$('testVoice').onclick=()=>speak('Hello. This is your reading voice.');
 /* Tidy OCR text — light touch only. Never rewrite the wording: join words
    split across lines (a hyphen at a line end joins the word, but only when
@@ -253,31 +344,71 @@ function tidyOcrText(raw){
 }
 /* Parse tidied lines into exam questions and options. A question starts a
    line beginning Q1 / Q 1 / Question 1 / 1. / 1) (numbers 1–99). An option
-   starts a line beginning A. / A) / (A) / a. / a) (letters A–E). Lines
-   after a question or an option belong to it, up to the next question or
-   option. Option-like lines with no question open are left as plain text
-   — the app never forces text into a Q&A shape. A question with no
-   options is read as normal text, without a label. */
+   starts a line beginning A. / A) / (A) / a. / a) — or a bare letter and a
+   space, as on exam papers where the answer letter has no punctuation
+   ("A all sections run in the same direction"). Lines after a question or
+   an option belong to it, up to the next question or option. A bare-letter
+   line only counts as an option when it is part of a run of two or more
+   options in letter order (A then B), or when it follows a numbered
+   question — so an ordinary sentence starting with "A " is not mistaken
+   for an option. A question can also have no number: when option lines
+   follow a plain line, that line is the question ("It is important to
+   check the cut…" with options A–D). Option-like lines with no question
+   before them are left as plain text — the app never forces text into a
+   Q&A shape. A question with no options is read as normal text, without
+   a label. */
 const Q_START=/^(?:Q\.?\s*(\d+)|Question\s+(\d+)|([1-9]\d?)[\.\)])[\s\.\)\:\-]*(.*)$/i;
-const OPT_START=/^\(?([A-Ea-e])[.)]\s*(.*)$/;
+const OPT_START=/^\(?([A-Ea-e])(?:[.)]\s*|\s+)(.*)$/;
 function parseExamText(lines){
   const blocks=[];
   let current=null,currentOpt=null;
-  for(const line of lines){
+  let pending=[];
+  const flushPending=()=>{for(const t of pending)blocks.push({type:'plain',text:t});pending=[]};
+  const optLetter=lines.map(l=>{
+    if(/^e\.g\./i.test(l))return null;
+    const m=l.match(OPT_START);
+    return m?m[1].toUpperCase():null;
+  });
+  const isOption=lines.map((l,i)=>{
+    if(!optLetter[i])return false;
+    if(/^[\(]?[A-Ea-e][.)]/.test(l))return true;
+    let run=1,expected=optLetter[i].charCodeAt(0)-1;
+    for(let j=i-1;j>=0;j--){
+      if(optLetter[j]&&optLetter[j].charCodeAt(0)===expected){run++;expected--}else break;
+    }
+    expected=optLetter[i].charCodeAt(0)+1;
+    for(let j=i+1;j<lines.length;j++){
+      if(optLetter[j]&&optLetter[j].charCodeAt(0)===expected){run++;expected++}else break;
+    }
+    return run>=2;
+  });
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
     const qm=line.match(Q_START);
     if(qm){
+      flushPending();
       current={type:'qa',number:+(qm[1]||qm[2]||qm[3]),question:(qm[4]||'').trim(),options:[]};
       blocks.push(current);currentOpt=null;continue;
     }
-    const om=! /^e\.g\./i.test(line)&&line.match(OPT_START);
-    if(om&&current){
-      currentOpt={letter:om[1].toUpperCase(),text:(om[2]||'').trim()};
-      current.options.push(currentOpt);continue;
+    if(isOption[i]){
+      const letter=optLetter[i];
+      const expected=current?String.fromCharCode(65+current.options.length):'A';
+      if(letter===expected&&(current||pending.length)){
+        if(!current){
+          const qText=pending.join(' ').trim();pending=[];
+          current={type:'qa',number:null,question:qText,options:[]};
+          blocks.push(current);
+        }
+        const rest=line.match(OPT_START)[2]||'';
+        currentOpt={letter,text:rest.trim()};
+        current.options.push(currentOpt);continue;
+      }
     }
     if(currentOpt){currentOpt.text=(currentOpt.text?currentOpt.text+' ':'')+line;continue}
     if(current){current.question=(current.question?current.question+' ':'')+line;continue}
-    blocks.push({type:'plain',text:line});
+    pending.push(line);
   }
+  flushPending();
   return blocks;
 }
 /* Turn blocks into spoken parts. A question with options becomes
@@ -285,14 +416,16 @@ function parseExamText(lines){
    question with no options, and plain text, is read as normal text with
    no label. Whole sentences only — nothing is split mid-sentence, read
    letter-by-letter, or given extra commentary beyond those labels. */
+function questionLabel(b){return b.number?('Question '+b.number):'Question'}
 function blocksToParts(blocks){
   const parts=[];
   for(const b of blocks||[]){
     if(b.type==='qa'&&b.options.length){
-      parts.push('Question '+b.number+': '+b.question);
+      parts.push(questionLabel(b)+': '+b.question);
       for(const o of b.options)parts.push('Option '+o.letter+': '+o.text);
     }else{
-      parts.push(b.type==='qa'?b.question:b.text);
+      const t=b.spoken!==undefined?b.spoken:(b.type==='qa'?b.question:b.text);
+      if(t&&t.trim())parts.push(t);
     }
   }
   return parts;
@@ -302,11 +435,12 @@ function showOcrBlocks(blocks){
   for(const b of blocks){
     const btn=document.createElement('button');btn.type='button';btn.className='ocr-para';
     if(b.type==='qa'&&b.options.length){
-      btn.textContent='Question '+b.number+': '+b.question+'\n'+b.options.map(o=>o.letter+'. '+o.text).join('\n');
+      btn.textContent=questionLabel(b)+': '+b.question+'\n'+b.options.map(o=>o.letter+'. '+o.text).join('\n');
       btn.onclick=()=>speakParts(blocksToParts([b]));
     }else{
       btn.textContent=b.type==='qa'?b.question:b.text;
-      btn.onclick=()=>speak(btn.textContent);
+      const spoken=b.spoken!==undefined?b.spoken:(b.type==='qa'?b.question:b.text);
+      btn.onclick=()=>{if(spoken&&spoken.trim())speakParts([spoken])};
     }
     list.append(btn);
   }
@@ -316,6 +450,60 @@ $('readOcrAll').onclick=()=>{
   if(!lastOcrBlocks||!lastOcrBlocks.length){$('ocrMsg').textContent='Take a photo first, then the words will appear here.';return}
   speakParts(blocksToParts(lastOcrBlocks));
 };
+/* Email reading: when the text looks like an email, read the main message
+   sensibly — Subject first, then the greeting, body and sign-off, as whole
+   natural sentences. Header lines (From, To, Cc, Bcc, Date, Sent) are
+   dropped, quoted history (lines starting with ">" and any "On … wrote:"
+   line plus everything after it) is dropped, and common footers are
+   dropped (sent-from lines, Outlook lines, confidentiality disclaimers,
+   environment lines, unsubscribe lines). Email addresses and web addresses
+   are stripped from the spoken text only — the visible text is left
+   unchanged — and a line that is only an address or a link is not spoken.
+   Text that does not look like an email is read normally; nothing is
+   forced into an email shape. */
+const EMAIL_HEADER=/^(From|To|Cc|Bcc|Date|Sent)\s*:/i;
+const EMAIL_SUBJECT=/^Subject\s*:/i;
+const EMAIL_GREETING=/^(Hi|Hello|Hey|Dear|Good\s+(morning|afternoon|evening))\b/i;
+const EMAIL_FOOTER=/sent from my (iphone|android)|get outlook for (ios|android)|please consider the environment|unsubscribe|privileged|if you are not the intended recipient/i;
+function isEmailFooterLine(line){
+  return EMAIL_FOOTER.test(line)||(/confidential/i.test(line)&&/intended recipient/i.test(line));
+}
+function isEmailLike(lines){
+  let subject=false,headers=0,greeting=false,footer=false;
+  for(const l of lines){
+    if(EMAIL_SUBJECT.test(l))subject=true;
+    else if(EMAIL_HEADER.test(l))headers++;
+    if(EMAIL_GREETING.test(l))greeting=true;
+    if(isEmailFooterLine(l))footer=true;
+  }
+  return (subject&&(headers>=1||greeting||footer||lines.length>=3))||(headers>=2&&greeting)||(footer&&greeting);
+}
+function stripContacts(line){
+  return line.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,'').replace(/\b(?:https?:\/\/|www\.)[^\s]+/gi,m=>m.endsWith('.')?'.':'').replace(/\s+/g,' ').replace(/ ([.,;:!?])/g,'$1').trim();
+}
+function parseEmailText(lines){
+  if(!isEmailLike(lines))return null;
+  let subject=null;
+  const blocks=[];
+  for(const line of lines){
+    if(EMAIL_SUBJECT.test(line)){if(subject===null)subject=line.replace(/^Subject\s*:\s*/i,'').trim();continue}
+    if(EMAIL_HEADER.test(line))continue;
+    if(/^>/.test(line))continue;
+    if(/^On\s+.+\s+wrote:\s*$/i.test(line))break;
+    if(isEmailFooterLine(line))continue;
+    blocks.push({type:'plain',text:line,spoken:stripContacts(line)});
+  }
+  if(subject!==null)blocks.unshift({type:'plain',text:'Subject: '+subject,spoken:'Subject: '+subject});
+  if(!blocks.length)return null;
+  return {subject,blocks};
+}
+function emailSpokenParts(text){
+  const lines=(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  const email=parseEmailText(lines);
+  if(!email)return null;
+  return blocksToParts(email.blocks);
+}
+
 /* ---------- Photo clean-up before OCR ----------
    Photos of screens are the hardest input for OCR: glare, moiré and
    banding confuse it, while a screenshot is pixel-perfect. Cleaning the
@@ -413,10 +601,90 @@ async function prepareImageForOcr(file){
     return blob;
   }catch(e){return file}
 }
-async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const cleaned=await prepareImageForOcr(file);const result=await Tesseract.recognize(cleaned,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'},tessedit_pageseg_mode:'6',tessedit_ocr_engine_mode:'1'});const lines=tidyOcrText(result.data.text);const readable=lines.join(' ').replace(/[^A-Za-z0-9]/g,'');if(!lines.length||readable.length<3){$('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;$('ocrMsg').textContent='I couldn\'t read much from that photo — try again with better light, closer in. Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.';return}const blocks=parseExamText(lines);lastOcrBlocks=blocks;$('ocrMsg').textContent='Text found. Tap a paragraph to hear just that bit, or read it all.';showOcrBlocks(blocks);speakParts(blocksToParts(blocks))}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
-for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{notePickerChange();const f=e.target.files&&e.target.files[0];if(f)readImage(f);e.target.value='' });
+async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const cleaned=await prepareImageForOcr(file);const result=await Tesseract.recognize(cleaned,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'},tessedit_pageseg_mode:'6',tessedit_ocr_engine_mode:'1'});const lines=tidyOcrText(result.data.text);const readable=lines.join(' ').replace(/[^A-Za-z0-9]/g,'');if(!lines.length||readable.length<3){$('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;$('ocrMsg').textContent='I couldn\'t read much from that photo — try again with better light, closer in. Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.';return}const email=parseEmailText(lines);const blocks=email?email.blocks:parseExamText(lines);lastOcrBlocks=blocks;$('ocrMsg').textContent='Text found. Tap a paragraph to hear just that bit, or read it all.';showOcrBlocks(blocks);speakParts(blocksToParts(blocks))}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
+for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{notePickerChange();const f=e.target.files&&e.target.files[0];if(f)showCrop(f);e.target.value='' });
+/* ---------- Crop: choose the part of the photo to read ----------
+   A wide photo of a screen reads badly — the question is a small part of
+   a busy picture. After a photo is chosen, the student drags a box over
+   the question and taps "Read this part"; only that part is read. "Read
+   the whole photo" keeps the old behaviour. The box is stored as
+   fractions of the photo, so it survives the phone being turned. While
+   the crop screen is open the picker guard stays on, so cropping never
+   ends the session — leaving the app with no picker or crop open still
+   ends it at once. */
+function renderCropBox(){
+  const b=$('cropBox');
+  b.style.left=(cropRegion.x*100)+'%';
+  b.style.top=(cropRegion.y*100)+'%';
+  b.style.width=(cropRegion.w*100)+'%';
+  b.style.height=(cropRegion.h*100)+'%';
+}
+function showCrop(file){
+  pendingPhotoFile=file;
+  if(pendingPhotoUrl)URL.revokeObjectURL(pendingPhotoUrl);
+  pendingPhotoUrl=URL.createObjectURL(file);
+  $('cropImg').src=pendingPhotoUrl;
+  cropRegion={x:0.15,y:0.25,w:0.7,h:0.5};
+  $('cropMsg').textContent='';
+  setScreen('crop');
+  renderCropBox();
+}
+function hideCrop(){pendingPhotoFile=null;setScreen('reader')}
+function getCropRegion(){return {x:cropRegion.x,y:cropRegion.y,w:cropRegion.w,h:cropRegion.h}}
+function setCropRegion(x,y,w,h){cropRegion={x,y,w,h};renderCropBox()}
+const MIN_CROP=0.08;
+function clampCrop(v,min,max){return Math.max(min,Math.min(max,v))}
+function cropPoint(e){const r=$('cropWrap').getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+let cropDrag=null;
+function startCropDrag(mode,e){
+  if(e.preventDefault)e.preventDefault();
+  cropDrag={mode,start:cropPoint(e),region:{...cropRegion}};
+  if(e.target&&e.target.setPointerCapture&&e.pointerId!==undefined){try{e.target.setPointerCapture(e.pointerId)}catch(err){}}
+  window.addEventListener('pointermove',onCropMove);
+  window.addEventListener('pointerup',onCropEnd);
+}
+function onCropMove(e){
+  if(!cropDrag)return;
+  const p=cropPoint(e),dx=p.x-cropDrag.start.x,dy=p.y-cropDrag.start.y;
+  const r={...cropDrag.region},m=MIN_CROP,mode=cropDrag.mode;
+  if(mode==='move'){r.x=clampCrop(r.x+dx,0,1-r.w);r.y=clampCrop(r.y+dy,0,1-r.h)}
+  else{
+    if(mode==='e'||mode==='ne'||mode==='se')r.w=clampCrop(r.w+dx,m,1-r.x);
+    if(mode==='s'||mode==='se'||mode==='sw')r.h=clampCrop(r.h+dy,m,1-r.y);
+    if(mode==='w'||mode==='nw'||mode==='sw'){const nx=clampCrop(r.x+dx,0,r.x+r.w-m);r.w=r.w+(r.x-nx);r.x=nx}
+    if(mode==='n'||mode==='nw'||mode==='ne'){const ny=clampCrop(r.y+dy,0,r.y+r.h-m);r.h=r.h+(r.y-ny);r.y=ny}
+  }
+  cropRegion=r;renderCropBox();
+}
+function onCropEnd(){cropDrag=null;window.removeEventListener('pointermove',onCropMove);window.removeEventListener('pointerup',onCropEnd)}
+$('cropBox').addEventListener('pointerdown',e=>startCropDrag('move',e));
+for(const h of ['nw','n','ne','e','se','s','sw','w']){
+  $('cropHandle-'+h).addEventListener('pointerdown',e=>{if(e.stopPropagation)e.stopPropagation();startCropDrag(h,e)});
+}
+$('readCropBtn').onclick=async()=>{
+  const img=$('cropImg');
+  const natW=img.naturalWidth,natH=img.naturalHeight;
+  if(!natW||!natH){$('cropMsg').textContent='Photo not loaded yet — try again.';return}
+  const px=Math.round(cropRegion.x*natW),py=Math.round(cropRegion.y*natH);
+  const pw=Math.round(cropRegion.w*natW),ph=Math.round(cropRegion.h*natH);
+  if(Math.min(pw,ph)<200){$('cropMsg').textContent='That part is very small — try a bigger area or move closer.';return}
+  try{
+    const canvas=document.createElement('canvas');
+    canvas.width=pw;canvas.height=ph;
+    const ctx=canvas.getContext&&canvas.getContext('2d');
+    if(!ctx)throw new Error('no canvas');
+    ctx.drawImage(img,px,py,pw,ph,0,0,pw,ph);
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+    if(!blob)throw new Error('no blob');
+    hideCrop();clearPicker();
+    readImage(blob);
+  }catch(e){$('cropMsg').textContent='Could not cut out that part — try reading the whole photo instead.'}
+};
+$('readWholeBtn').onclick=()=>{const f=pendingPhotoFile;hideCrop();clearPicker();if(f)readImage(f)};
+$('cropCancelBtn').onclick=()=>{hideCrop();clearPicker()};
+
 /* Test hook: exposes the pure functions for the Node harness. Not part of the UI. */
-if(typeof window!=='undefined'){window.__rtmTest={greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,invertIfDark,tidyOcrText,parseExamText,blocksToParts,checkPickerSafety,pickerState}}
+if(typeof window!=='undefined'){window.__rtmTest={greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,invertIfDark,tidyOcrText,parseExamText,blocksToParts,parseEmailText,emailSpokenParts,getCropRegion,setCropRegion,checkPickerSafety,pickerState}}
 setScreen('login');showLock();
 })();
 

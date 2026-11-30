@@ -33,7 +33,10 @@ no demo logins and no codes printed anywhere in the app or in this file.
   picker is open, the lock waits — however long the photo takes. The
   session only ends if the student leaves the app without the picker
   open. As a safety net, if the picker is left open for more than
-  3 minutes, the lock starts watching again on its own.
+  3 minutes, the lock starts watching again on its own. Choosing the
+  part of the photo to read (see "Choose the part to read" below) is
+  part of the same session — the lock waits while the crop screen is
+  open too.
 - **Ending a session:** the "Tutor: end session" button in the reader asks
   for the tutor PIN, so a student cannot end a session and start a new one
   alone.
@@ -102,6 +105,28 @@ same goes for a photo of paper, which reads better than a photo of a
 screen. Even with the clean-up, a photo of a screen will never read as
 well as a screenshot or a photo of paper.
 
+### Choose the part to read — crop to the question
+
+A wide photo of a screen reads badly, however good the camera is: the
+question is a small part of a busy picture, and the reader picks up the
+browser tabs, the web address and the keyboard instead of the question.
+After a photo is chosen, the app shows the photo with a red box over it,
+in the middle, covering about 70% of the width and 50% of the height —
+roughly where a question usually sits.
+
+- Drag the box to move it over the question; drag its corners or edges
+  to make it bigger or smaller. The handles are big, for fingers.
+- Tap **Read this part** to read only what is inside the box.
+- Tap **Read the whole photo** to skip the crop and read the whole
+  photo as before.
+- Tap **Choose a different photo** to start again with another photo.
+
+If the box is very small (under about 200 pixels on its shortest side),
+the app says so plainly — "That part is very small — try a bigger area
+or move closer" — and reads nothing, instead of reading out garbage.
+Cropping cannot fix a badly angled or blurry photo, and a screenshot
+still reads best of all.
+
 ### Exam questions — question first, then each answer
 
 When the photo is an exam paper, the app spots the questions and their
@@ -116,6 +141,21 @@ and ordinary paragraphs are read normally too, with no labels added.
 The app never rewrites the wording and never adds answers or
 commentary of its own — it only reads what is on the page.
 
+### Emails — subject, greeting, body and sign-off
+
+When the text looks like an email — typed, pasted or read from a photo —
+the app reads the main message sensibly, as whole natural sentences:
+the Subject first ("Subject: …"), then the greeting, the body and the
+sign-off. It leaves out the headers (From, To, Cc, Bcc, Date, Sent),
+the quoted old thread ("On … wrote:" and everything after it, and lines
+starting with ">"), and common footers ("Sent from my iPhone", "Get
+Outlook for iOS", confidentiality disclaimers, "Please consider the
+environment", unsubscribe lines). Email addresses and web addresses are
+not read aloud — they sound like gibberish when spoken — and a line that
+is only an address is skipped. The words on screen are left exactly as
+they are; only what is spoken changes. Text that does not look like an
+email is read normally.
+
 ## Female and male voices
 
 Under **Your reading settings** the student chooses **Female voice** or
@@ -125,14 +165,43 @@ to typed words and to photo words alike.
 The voices come from the phone itself — the app can only offer what the
 phone has installed. It picks the best match by voice name (for example,
 Google Text-to-Speech on Android offers "Google UK English Female" and
-"Google UK English Male"). Two honest fallbacks:
+"Google UK English Male"). The label shows the real voice name when one
+is found, so you can see what each choice actually is — for example,
+"Female voice — Google UK English Female". Google-style names where the
+gender is in a variant letter are recognised too: Standard-B, Standard-D,
+Wavenet-B, Wavenet-D and Neural2-B, Neural2-D count as male, and
+Standard-A, Standard-C, Wavenet-A, Wavenet-C and Neural2-A, Neural2-C
+count as female — but only when the name has no explicit female or male
+word in it.
 
-- If the phone has no clearly female or male voice, the two most
-  distinct English voices it does have are used instead, labelled
-  **Voice 1** and **Voice 2**.
+The app never silently hands a female voice to the male choice. If no
+male-named voice is found, the male choice says so honestly — "Male
+voice — not found on this phone" — and the note underneath says how to
+add one (in the phone's text-to-speech settings, install a male voice
+such as "Google UK English Male"). If the student picks the male choice
+anyway, the phone's default voice is used instead, and the note says so.
+The same goes for the female choice.
+
+**Or choose a voice yourself:** under the two choices there is a
+"Choose a voice" dropdown listing every English voice on the phone by
+its real name. Picking one overrides the two choices above for reading,
+and the choice is remembered on that device — useful when the male voice
+exists under a name the app does not recognise. The list refreshes when
+the phone's voices change.
+
+Two honest fallbacks:
+
+- If the phone has no clearly female or male voice at all, and no voice
+  has been picked from the dropdown, the two most distinct English
+  voices it does have are used instead, labelled **Voice 1** and
+  **Voice 2**.
 - If the phone has only one English voice, both choices use it, and the
   app says so: "Your phone only has one voice installed — add more in
   your phone's text-to-speech settings."
+
+While the voice list is still loading, the note says "Loading voices…";
+if no English voice is found at all, it says "No English voice found on
+this phone".
 
 To add voices on Android: Settings → System → Languages → Text-to-speech
 output → Preferred engine → Google Text-to-Speech, then install more
@@ -150,10 +219,15 @@ photo words, and the test voice.
 - Responsive, self-contained HTML/CSS/JavaScript with no Appwrite, account or build process.
 - Tutor lock with a tutor PIN stored only on the device; session ends the moment the page is left.
 - Text input and read selected / read all with the browser's Web Speech API and device-exposed voices.
-- Female / male voice choice, remembered on the device.
+- Female / male voice choice, remembered on the device, with the real
+  voice name shown on each choice; a "Choose a voice" dropdown listing
+  every English voice by name, which overrides the two choices and is
+  remembered. If no male- or female-named voice is found, the choice
+  says so honestly instead of silently substituting another voice.
 - Camera photo capture and photo upload using the device's normal file-picker/camera UI.
 - OCR using Tesseract.js loaded from a CDN **only when a photo is chosen**. The first use needs internet access and may take time; OCR is performed in the browser. Some browser speech voices may use device/vendor services.
-- Photos are cleaned up before reading (upscaled, greyscale, dark backgrounds flipped to light, contrast stretched, black-and-white) and read with PSM 6. Exam questions are spotted and read as "Question 1… Option A… Option B…" in order, as whole sentences.
+- Photos are cleaned up before reading (upscaled, greyscale, dark backgrounds flipped to light, contrast stretched, black-and-white) and read with PSM 6. After a photo is chosen, the student can crop to just the part to read (drag the box, tap "Read this part") or read the whole photo. Exam questions are spotted and read as "Question 1… Option A… Option B…" in order, as whole sentences.
+- Emails are read sensibly: Subject first, then greeting, body and sign-off, with headers, quoted threads, footers, email addresses and web addresses left out of what is spoken.
 
 ## Important limitations
 
@@ -172,8 +246,10 @@ Camera access is requested by the browser when a student chooses Take photo; the
 
 - **Blank screen:** check that `index.html` is at repository root and GitHub Pages is enabled. This file uses no framework or module imports.
 - **Photo not recognised:** check internet access to `cdn.jsdelivr.net`, use a well-lit photo and wait for first-time OCR download.
-- **Photo of a screen reads badly:** take a screenshot instead and choose it with **Choose image** — screenshots read much better than photos of screens. A photo of paper also reads better than a photo of a screen.
+- **Photo of a screen reads badly:** take a screenshot instead and choose it with **Choose image** — screenshots read much better than photos of screens. A photo of paper also reads better than a photo of a screen. If the photo is of a screen, crop to just the question first (see "Choose the part to read" above) — a wide busy photo reads badly, a cropped question reads much better.
+- **The crop box is very small:** make the box bigger, or move the phone closer to the question before taking the photo. The app reads nothing from a tiny area on purpose, rather than reading out garbage.
 - **Only one voice, or no voice choices:** the voices depend on the phone. Add more in the phone's text-to-speech settings (see "Female and male voices" above). The default voice should still speak if supported.
+- **Both voice choices sound the same:** check the labels — each one shows the real voice name, and if no male-named voice was found the male choice says "not found on this phone". Use the "Choose a voice" dropdown to pick the actual male voice by name, or install a male voice in the phone's text-to-speech settings.
 - **Old login still appears:** remove old site files and clear the browser's website data / installed shortcut.
 - **Tutor PIN forgotten:** clear the site's website data in the browser settings. That removes the PIN, and the first-run PIN setup appears again.
 - **Session ends when taking a photo:** it should not — the lock waits while the camera or file picker is open, however long the photo takes. If a session still ends, check the browser is up to date and try again.
