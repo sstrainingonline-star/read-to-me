@@ -29,6 +29,11 @@ no demo logins and no codes printed anywhere in the app or in this file.
   loses focus, the page is closed, or fullscreen is exited, the session
   ends at once — speech stops, the text is cleared, and the lock screen
   comes back. Getting back in needs the tutor PIN.
+- **Taking a photo does not end the session:** while the camera or file
+  picker is open, the lock waits — however long the photo takes. The
+  session only ends if the student leaves the app without the picker
+  open. As a safety net, if the picker is left open for more than
+  3 minutes, the lock starts watching again on its own.
 - **Ending a session:** the "Tutor: end session" button in the reader asks
   for the tutor PIN, so a student cannot end a session and start a new one
   alone.
@@ -73,8 +78,9 @@ Use the device itself to keep the student inside the app:
 1. Tap **Take photo** (or **Choose image**) and photograph the page.
 2. Before reading, the app cleans the photo up for the reader: it makes
    small photos bigger, turns them black and white, and sharpens the
-   contrast. That helps a lot with photos of screens, which are the
-   hardest thing for it to read.
+   contrast. Photos with light writing on a dark background are flipped
+   to dark-on-light first. That helps a lot with photos of screens, which
+   are the hardest thing for it to read.
 3. The app reads the words from the photo, tidies them up (words split
    across lines joined back together, stray marks dropped), then shows
    them as paragraphs and reads them aloud.
@@ -147,7 +153,7 @@ photo words, and the test voice.
 - Female / male voice choice, remembered on the device.
 - Camera photo capture and photo upload using the device's normal file-picker/camera UI.
 - OCR using Tesseract.js loaded from a CDN **only when a photo is chosen**. The first use needs internet access and may take time; OCR is performed in the browser. Some browser speech voices may use device/vendor services.
-- Photos are cleaned up before reading (upscaled, greyscale, contrast stretched, black-and-white) and read with PSM 6. Exam questions are spotted and read as "Question 1… Option A… Option B…" in order, as whole sentences.
+- Photos are cleaned up before reading (upscaled, greyscale, dark backgrounds flipped to light, contrast stretched, black-and-white) and read with PSM 6. Exam questions are spotted and read as "Question 1… Option A… Option B…" in order, as whole sentences.
 
 ## Important limitations
 
@@ -170,4 +176,4 @@ Camera access is requested by the browser when a student chooses Take photo; the
 - **Only one voice, or no voice choices:** the voices depend on the phone. Add more in the phone's text-to-speech settings (see "Female and male voices" above). The default voice should still speak if supported.
 - **Old login still appears:** remove old site files and clear the browser's website data / installed shortcut.
 - **Tutor PIN forgotten:** clear the site's website data in the browser settings. That removes the PIN, and the first-run PIN setup appears again.
-- **Session ends when taking a photo:** the app allows a few seconds for the camera/file picker to open. If a session still ends, update the browser and try again.
+- **Session ends when taking a photo:** it should not — the lock waits while the camera or file picker is open, however long the photo takes. If a session still ends, check the browser is up to date and try again.

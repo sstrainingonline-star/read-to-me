@@ -16,7 +16,7 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,uiPickerOpen=false,pickerArmedAt=0,speakToken=0,speakQueue=[],lastOcrBlocks=null;
+let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,pickerPending=false,pickerArmedAt=0,pickerSafetyTimer=null,pickerChangeSeenAt=0,speakToken=0,speakQueue=[],lastOcrBlocks=null;
 const pinKey='rtm-tutor-pin-v1';
 const voiceChoiceKey='rtm-voice-choice-v1';
 
@@ -92,24 +92,57 @@ $('endSessionConfirm').onclick=async()=>{
 };
 $('endSessionCancel').onclick=()=>{$('endSessionPanel').classList.add('hidden');$('endPin').value='';$('endPinMsg').textContent=''};
 
-/* ---------- Leave detection: leaving ends the session and locks the student out ---------- */
-function guardFresh(){return uiPickerOpen&&(Date.now()-pickerArmedAt<5000)}
-function leaveDetected(){if(role==='student')endStudentSession('Session ended — you left the page. Ask your tutor to unlock.')}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!guardFresh())leaveDetected()});
-window.addEventListener('pagehide',()=>{if(role==='student'){stopSpeaking();role=null;session=null}});
-window.addEventListener('blur',()=>{if(guardFresh())return;leaveDetected()});
+/* ---------- Leave detection: leaving ends the session and locks the student out ----------
+   Taking a photo opens the camera app, which hides and blurs the page for as
+   long as the trip takes — far longer than a few seconds. So the picker sets
+   a "picker pending" state instead of a short timer: while it is set,
+   hiding, blurring, closing the page or leaving fullscreen does NOT end the
+   session, however long the camera trip takes. It clears only when a photo
+   is chosen, the picker is dismissed, or the page regains focus with no
+   photo chosen. As a safety net, if it is still set after 3 minutes and the
+   page is visible again, it clears and normal leave detection resumes, so a
+   stuck flag can never leave a session open forever. */
+function checkPickerSafety(now){
+  if(!pickerPending)return false;
+  if(now-pickerArmedAt>180000&&!document.hidden){clearPicker();return true}
+  return false;
+}
+function schedulePickerSafety(delay){
+  if(pickerSafetyTimer)clearTimeout(pickerSafetyTimer);
+  pickerSafetyTimer=setTimeout(()=>{
+    pickerSafetyTimer=null;
+    if(!pickerPending)return;
+    if(!checkPickerSafety(Date.now()))schedulePickerSafety(30000);
+  },typeof delay==='number'?delay:180000);
+}
+function armPicker(){pickerPending=true;pickerArmedAt=Date.now();schedulePickerSafety(180000)}
+function clearPicker(){pickerPending=false;pickerArmedAt=0;if(pickerSafetyTimer){clearTimeout(pickerSafetyTimer);pickerSafetyTimer=null}}
+function pickerState(){return {pending:pickerPending,armedAt:pickerArmedAt}}
+function leaveDetected(){if(pickerPending)return;if(role==='student')endStudentSession('Session ended — you left the page. Ask your tutor to unlock.')}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)leaveDetected();
+  else checkPickerSafety(Date.now());
+});
+window.addEventListener('pagehide',()=>{if(pickerPending)return;if(role==='student'){stopSpeaking();role=null;session=null}});
+window.addEventListener('blur',()=>{leaveDetected()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&role==='student'&&session&&session.hadFullscreen)leaveDetected()});
 window.addEventListener('beforeunload',e=>{if(role==='student'){e.preventDefault();e.returnValue=''}});
 
-/* The photo picker is a system sheet: opening it can briefly blur the page,
-   so a tap on those controls arms a short guard. The guard only lasts
-   5 seconds and is cleared as soon as the picker closes or the page
-   regains focus, so it cannot be used to leave the page unnoticed. */
-function armPickerGuard(){uiPickerOpen=true;pickerArmedAt=Date.now()}
-function disarmPickerGuard(){uiPickerOpen=false}
-for(const id of ['cameraLabel','fileLabel']){$(id).addEventListener('pointerdown',armPickerGuard);$(id).addEventListener('click',armPickerGuard)}
-for(const id of ['cameraInput','fileInput']){$(id).addEventListener('change',()=>setTimeout(disarmPickerGuard,500))}
-window.addEventListener('focus',()=>setTimeout(disarmPickerGuard,300));
+/* The photo picker is a system sheet: opening it hides and blurs the page
+   for the whole camera trip, so a tap on those controls sets picker
+   pending (see above). It clears when a photo is chosen, when the picker
+   is dismissed, or when the page regains focus with no photo chosen. */
+function notePickerChange(){pickerChangeSeenAt=Date.now();clearPicker()}
+for(const id of ['cameraLabel','fileLabel']){$(id).addEventListener('pointerdown',armPicker);$(id).addEventListener('click',armPicker)}
+for(const id of ['cameraInput','fileInput']){
+  $(id).addEventListener('click',armPicker);
+  $(id).addEventListener('cancel',clearPicker);
+}
+window.addEventListener('focus',()=>{
+  const focusedAt=Date.now();
+  checkPickerSafety(focusedAt);
+  setTimeout(()=>{if(pickerPending&&pickerChangeSeenAt<focusedAt)clearPicker()},500);
+});
 
 /* ---------- Admin: change tutor PIN ---------- */
 $('changePinForm').onsubmit=async e=>{e.preventDefault();
@@ -286,8 +319,9 @@ $('readOcrAll').onclick=()=>{
 /* ---------- Photo clean-up before OCR ----------
    Photos of screens are the hardest input for OCR: glare, moiré and
    banding confuse it, while a screenshot is pixel-perfect. Cleaning the
-   image first — upscale small photos, greyscale, stretch the contrast,
-   binarise — gives Tesseract a much better chance. The pixel work is
+   image first — upscale small photos, greyscale, flip dark backgrounds
+   to light, stretch the contrast, binarise — gives Tesseract a much
+   better chance. The pixel work is
    small pure functions on pixel-data arrays, so it can be unit-tested;
    the canvas wrapper below just moves pixels in and out. */
 function greyscalePixels(data){
@@ -331,7 +365,23 @@ function binarisePixels(data,threshold){
   }
   return data;
 }
-function cleanImagePixels(data){greyscalePixels(data);stretchContrast(data);binarisePixels(data);return data}
+/* If the photo is mostly a dark background with light text (white writing
+   on a dark board, a photo taken in a dim room), the mean brightness is
+   low — invert the pixels first so the text ends up dark on a light
+   background, which is what the reader expects. A normal light page is
+   left alone. */
+function invertIfDark(data,threshold){
+  const t=typeof threshold==='number'?threshold:128;
+  let sum=0,n=0;
+  for(let i=0;i<data.length;i+=4){sum+=data[i];n++}
+  if(!n)return false;
+  if(sum/n<t){
+    for(let i=0;i<data.length;i+=4){const v=255-data[i];data[i]=v;data[i+1]=v;data[i+2]=v}
+    return true;
+  }
+  return false;
+}
+function cleanImagePixels(data){greyscalePixels(data);invertIfDark(data);stretchContrast(data);binarisePixels(data);return data}
 /* Draw the photo to a canvas, scale it so the short side is at least
    ~1200px (upscale small photos; cap the long side at 3000px so a big
    phone photo stays manageable), clean the pixels, and hand the cleaned
@@ -364,9 +414,9 @@ async function prepareImageForOcr(file){
   }catch(e){return file}
 }
 async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const cleaned=await prepareImageForOcr(file);const result=await Tesseract.recognize(cleaned,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'},tessedit_pageseg_mode:'6',tessedit_ocr_engine_mode:'1'});const lines=tidyOcrText(result.data.text);const readable=lines.join(' ').replace(/[^A-Za-z0-9]/g,'');if(!lines.length||readable.length<3){$('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;$('ocrMsg').textContent='I couldn\'t read much from that photo — try again with better light, closer in. Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.';return}const blocks=parseExamText(lines);lastOcrBlocks=blocks;$('ocrMsg').textContent='Text found. Tap a paragraph to hear just that bit, or read it all.';showOcrBlocks(blocks);speakParts(blocksToParts(blocks))}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
-for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)readImage(f);e.target.value='' });
+for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{notePickerChange();const f=e.target.files&&e.target.files[0];if(f)readImage(f);e.target.value='' });
 /* Test hook: exposes the pure functions for the Node harness. Not part of the UI. */
-if(typeof window!=='undefined'){window.__rtmTest={greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,tidyOcrText,parseExamText,blocksToParts}}
+if(typeof window!=='undefined'){window.__rtmTest={greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,invertIfDark,tidyOcrText,parseExamText,blocksToParts,checkPickerSafety,pickerState}}
 setScreen('login');showLock();
 })();
 
