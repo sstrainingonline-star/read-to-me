@@ -71,14 +71,44 @@ Use the device itself to keep the student inside the app:
 ## Reading a photo — tap a paragraph to hear just that bit
 
 1. Tap **Take photo** (or **Choose image**) and photograph the page.
-2. The app reads the words from the photo and tidies them up — empty
-   lines removed, reading order kept — then shows them as paragraphs
-   and reads them aloud.
-3. Tap any paragraph to hear just that bit, or tap **Read all of it**
+2. Before reading, the app cleans the photo up for the reader: it makes
+   small photos bigger, turns them black and white, and sharpens the
+   contrast. That helps a lot with photos of screens, which are the
+   hardest thing for it to read.
+3. The app reads the words from the photo, tidies them up (words split
+   across lines joined back together, stray marks dropped), then shows
+   them as paragraphs and reads them aloud.
+4. Tap any paragraph to hear just that bit, or tap **Read all of it**
    to hear the whole page again.
-4. If the photo cannot be read, the app says so plainly — "I couldn't
+5. If the photo cannot be read, the app says so plainly — "I couldn't
    read much from that photo — try again with better light, closer in"
    — instead of reading out nonsense.
+
+### Photographing a screen? Take a screenshot instead
+
+A photo of a phone or computer screen often reads badly, however good
+the camera is — glare, the screen's own flicker and the pattern of the
+screen all confuse the reader. A **screenshot** is pixel-perfect and
+reads much better. On Android, hold Power + Volume Down (or use the
+screenshot button in the quick settings), then open Read To Me and
+choose **Choose image** to pick the screenshot from your photos. The
+same goes for a photo of paper, which reads better than a photo of a
+screen. Even with the clean-up, a photo of a screen will never read as
+well as a screenshot or a photo of paper.
+
+### Exam questions — question first, then each answer
+
+When the photo is an exam paper, the app spots the questions and their
+multiple-choice answers and reads them in order, as whole sentences:
+
+> "Question 1: What is the main cause of hair breakage? Option A:
+> Over-processing. Option B: Too much moisture…"
+
+Each question shows as one block — tap it to hear just that question
+and its answers. A question with no answers is read as normal text,
+and ordinary paragraphs are read normally too, with no labels added.
+The app never rewrites the wording and never adds answers or
+commentary of its own — it only reads what is on the page.
 
 ## Female and male voices
 
@@ -117,6 +147,7 @@ photo words, and the test voice.
 - Female / male voice choice, remembered on the device.
 - Camera photo capture and photo upload using the device's normal file-picker/camera UI.
 - OCR using Tesseract.js loaded from a CDN **only when a photo is chosen**. The first use needs internet access and may take time; OCR is performed in the browser. Some browser speech voices may use device/vendor services.
+- Photos are cleaned up before reading (upscaled, greyscale, contrast stretched, black-and-white) and read with PSM 6. Exam questions are spotted and read as "Question 1… Option A… Option B…" in order, as whole sentences.
 
 ## Important limitations
 
@@ -129,12 +160,13 @@ There is no remote audit trail and no way for this site to prevent
 cheating. A secure shared backend and managed-device/invigilation
 controls would be needed for genuine assessment use.
 
-Camera access is requested by the browser when a student chooses Take photo; the app doesn't access the camera in the background. The Web Speech API normally does not ask for permission to speak; it exposes whichever voices the browser makes available. OCR may misread text; check the result before reading. The app does not answer questions.
+Camera access is requested by the browser when a student chooses Take photo; the app doesn't access the camera in the background. The Web Speech API normally does not ask for permission to speak; it exposes whichever voices the browser makes available. OCR may misread text; check the result before reading. The app does not answer questions. It never corrects the wording — it only tidies spacing and line breaks — so a misread word stays misread. A photo of a screen will never read as well as a screenshot or a photo of paper, even after the clean-up.
 
 ## Troubleshooting
 
 - **Blank screen:** check that `index.html` is at repository root and GitHub Pages is enabled. This file uses no framework or module imports.
 - **Photo not recognised:** check internet access to `cdn.jsdelivr.net`, use a well-lit photo and wait for first-time OCR download.
+- **Photo of a screen reads badly:** take a screenshot instead and choose it with **Choose image** — screenshots read much better than photos of screens. A photo of paper also reads better than a photo of a screen.
 - **Only one voice, or no voice choices:** the voices depend on the phone. Add more in the phone's text-to-speech settings (see "Female and male voices" above). The default voice should still speak if supported.
 - **Old login still appears:** remove old site files and clear the browser's website data / installed shortcut.
 - **Tutor PIN forgotten:** clear the site's website data in the browser settings. That removes the PIN, and the first-run PIN setup appears again.

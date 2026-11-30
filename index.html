@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183456"><title>RTM — Read To Me | Learning Support</title>
 <style>
-:root{--blue:#183456;--blue2:#284d79;--red:#e56c5a;--cream:#fff8ed;--ink:#1b3553;--muted:#65788e;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:var(--blue);color:#fff;padding:14px max(18px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#fff2e9;color:var(--blue);border-radius:13px;padding:9px 12px;font-weight:900;font-size:18px}.brand strong{display:block;font-size:19px;line-height:1.15}.brand small{font-size:12px;color:#d9e6f5}.shell{max-width:1060px;margin:30px auto;padding:0 16px}.login{max-width:480px;margin:42px auto}.panel{background:#fff;border:1px solid #e8e4df;border-radius:20px;padding:26px;box-shadow:0 12px 30px #122e4a12}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#65809f;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;margin:0 0 12px;letter-spacing:-.8px}h2{font-size:22px;margin:0 0 12px}p{margin:8px 0 16px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}label{display:block;font-weight:750;font-size:14px;margin:15px 0 7px}input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:13px;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:3px solid #c4dcf5;border-color:#5384b8}textarea{min-height:240px;resize:vertical;line-height:1.6;font-size:22px}button,.upload{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:13px 16px;min-height:49px;font-weight:800;text-align:center}.primary{background:var(--red);color:white}.navy{background:var(--blue);color:white}.outline{background:white;color:var(--blue);border:1.5px solid #b9c9db}.full{width:100%}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row>*{flex:1;min-width:130px}.linklike{background:none;border:0;color:var(--blue2);text-decoration:underline;padding:0;min-height:0;font-weight:700}.hidden{display:none!important}.message{min-height:22px;font-size:13px;color:#a33e34;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.status{font-size:12px;background:#e6f4e8;color:#21623b;padding:8px 11px;border-radius:100px;font-weight:750}.preview{width:100%;max-height:300px;object-fit:contain;background:#edf2f7;border:1px solid var(--line);border-radius:12px;margin:12px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.controls input[type=range]{padding:0;accent-color:var(--red)}.controls label{margin-top:0}.info{margin-top:20px;padding:13px 17px;background:#eaf1f8;border-left:4px solid #6f94bf;border-radius:7px;font-size:13px}.danger{color:#aa423a}.subtle{font-size:12px;color:#748398}.top-exit{border:1px solid #ffffff70;background:transparent;color:#fff;padding:8px 12px;min-height:38px}.foot{text-align:center;color:#8190a2;font-size:12px;padding:18px}.select-note{font-size:13px;color:#506d90}.voice-choice{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:10px 0;cursor:pointer}.voice-choice input{width:auto;accent-color:var(--red)}.ocr-para{display:block;width:100%;text-align:left;background:#f4f8fc;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;font:inherit;font-size:17px;line-height:1.55;color:var(--ink);cursor:pointer}.ocr-para:active{background:#e2edf8}.loader{display:none}.loader.show{display:block}.switch{display:flex;align-items:center;gap:9px;font-size:13px}.switch input{width:auto} @media(max-width:740px){.shell{margin:20px auto}.login{margin:18px auto}.panel{padding:19px}.grid,.controls{grid-template-columns:1fr}.reader-header{align-items:flex-start;flex-direction:column}.brand strong{font-size:17px}textarea{min-height:210px}header{padding:12px 14px}}
+:root{--blue:#183456;--blue2:#284d79;--red:#e56c5a;--cream:#fff8ed;--ink:#1b3553;--muted:#65788e;--line:#dce3eb}*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}header{background:var(--blue);color:#fff;padding:14px max(18px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#fff2e9;color:var(--blue);border-radius:13px;padding:9px 12px;font-weight:900;font-size:18px}.brand strong{display:block;font-size:19px;line-height:1.15}.brand small{font-size:12px;color:#d9e6f5}.shell{max-width:1060px;margin:30px auto;padding:0 16px}.login{max-width:480px;margin:42px auto}.panel{background:#fff;border:1px solid #e8e4df;border-radius:20px;padding:26px;box-shadow:0 12px 30px #122e4a12}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#65809f;text-transform:uppercase;margin:0 0 7px}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;margin:0 0 12px;letter-spacing:-.8px}h2{font-size:22px;margin:0 0 12px}p{margin:8px 0 16px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}label{display:block;font-weight:750;font-size:14px;margin:15px 0 7px}input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:13px;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:3px solid #c4dcf5;border-color:#5384b8}textarea{min-height:240px;resize:vertical;line-height:1.6;font-size:22px}button,.upload{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:13px 16px;min-height:49px;font-weight:800;text-align:center}.primary{background:var(--red);color:white}.navy{background:var(--blue);color:white}.outline{background:white;color:var(--blue);border:1.5px solid #b9c9db}.full{width:100%}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row>*{flex:1;min-width:130px}.linklike{background:none;border:0;color:var(--blue2);text-decoration:underline;padding:0;min-height:0;font-weight:700}.hidden{display:none!important}.message{min-height:22px;font-size:13px;color:#a33e34;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reader-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.status{font-size:12px;background:#e6f4e8;color:#21623b;padding:8px 11px;border-radius:100px;font-weight:750}.preview{width:100%;max-height:300px;object-fit:contain;background:#edf2f7;border:1px solid var(--line);border-radius:12px;margin:12px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.controls input[type=range]{padding:0;accent-color:var(--red)}.controls label{margin-top:0}.info{margin-top:20px;padding:13px 17px;background:#eaf1f8;border-left:4px solid #6f94bf;border-radius:7px;font-size:13px}.danger{color:#aa423a}.subtle{font-size:12px;color:#748398}.top-exit{border:1px solid #ffffff70;background:transparent;color:#fff;padding:8px 12px;min-height:38px}.foot{text-align:center;color:#8190a2;font-size:12px;padding:18px}.select-note{font-size:13px;color:#506d90}.voice-choice{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:10px 0;cursor:pointer}.voice-choice input{width:auto;accent-color:var(--red)}.ocr-para{display:block;width:100%;text-align:left;background:#f4f8fc;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;font:inherit;font-size:17px;line-height:1.55;color:var(--ink);cursor:pointer;white-space:pre-line}.ocr-para:active{background:#e2edf8}.loader{display:none}.loader.show{display:block}.switch{display:flex;align-items:center;gap:9px;font-size:13px}.switch input{width:auto} @media(max-width:740px){.shell{margin:20px auto}.login{margin:18px auto}.panel{padding:19px}.grid,.controls{grid-template-columns:1fr}.reader-header{align-items:flex-start;flex-direction:column}.brand strong{font-size:17px}textarea{min-height:210px}header{padding:12px 14px}}
 </style></head><body>
 <header><div class="brand"><span class="mark">RTM</span><div><strong>Read To Me</strong><small>Learning Support</small></div></div><button id="exit" class="top-exit hidden" type="button">Sign out</button></header>
 <main class="shell">
 <section id="login" class="login"><div class="panel"><p class="eyebrow">Tutor lock</p><h1 id="lockTitle">Locked.</h1><p class="muted" id="lockText">This device is locked for reading. Ask your tutor to unlock it.</p><div id="pinSetup" class="hidden"><p class="muted">First run: choose a tutor PIN. Only the tutor knows it. It is stored only on this device — never in the code, and never online.</p><label for="pinNew">Tutor PIN (4 or more numbers)</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="off" placeholder="Choose a PIN"><label for="pinNew2">Repeat tutor PIN</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat the PIN"><button id="setPinBtn" class="primary full" style="margin-top:18px" type="button">Set tutor PIN →</button></div><div id="pinUnlock"><form id="unlockForm"><label for="pinEntry">Tutor PIN</label><input id="pinEntry" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN" required><div class="button-row" style="margin-top:18px"><button class="primary" type="submit">Unlock for student →</button><button id="tutorSettingsBtn" class="navy" type="button">Tutor settings</button></div><p id="loginMsg" class="message" role="status"></p></form></div><p class="subtle" style="margin-top:18px">Tutor lock · The PIN is stored only on this device. If you leave this page, the session ends and only the tutor can unlock it again.</p></div></section>
 
 <section id="reader" class="hidden"><div id="endSessionPanel" class="panel hidden" style="margin-bottom:18px"><h2>Tutor: end this session</h2><p class="muted">Enter the tutor PIN to end the student's session and lock the device.</p><label for="endPin">Tutor PIN</label><input id="endPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN"><div class="button-row" style="margin-top:12px"><button id="endSessionConfirm" class="primary" type="button">End session &amp; lock</button><button id="endSessionCancel" class="outline" type="button">Cancel</button></div><p id="endPinMsg" class="message" role="status"></p></div>
-<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
+<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><p class="hint" id="screenTip">Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.</p><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
 <section id="admin" class="hidden"><div class="reader-header"><div><p class="eyebrow">Tutor settings</p><h1>Tutor settings</h1><p class="muted">Change the tutor PIN for this device.</p></div></div><div class="panel"><h2>Change tutor PIN</h2><form id="changePinForm"><label for="pinCurrent">Current tutor PIN</label><input id="pinCurrent" type="password" inputmode="numeric" autocomplete="off" placeholder="Current PIN" required><label for="pinChangeNew">New tutor PIN (4 or more numbers)</label><input id="pinChangeNew" type="password" inputmode="numeric" autocomplete="off" placeholder="New PIN" required><label for="pinChangeNew2">Repeat new tutor PIN</label><input id="pinChangeNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat new PIN" required><button class="primary" style="margin-top:12px" type="submit">Change PIN</button><p id="pinMsg" class="message" role="status"></p></form>
 <p class="hint">The PIN is stored only on this device. If you forget it, clear the site's website data in the browser settings and the first-run PIN setup appears again.</p>
 </div></section>
@@ -16,7 +16,7 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,uiPickerOpen=false,pickerArmedAt=0;
+let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel='Female voice',maleLabel='Male voice',voiceChoice='female',ocrBusy=false,uiPickerOpen=false,pickerArmedAt=0,speakToken=0,speakQueue=[],lastOcrBlocks=null;
 const pinKey='rtm-tutor-pin-v1';
 const voiceChoiceKey='rtm-voice-choice-v1';
 
@@ -71,10 +71,10 @@ $('tutorSettingsBtn').onclick=async()=>{const pin=$('pinEntry').value.trim();if(
 /* ---------- Ending a session (tutor PIN required) ---------- */
 function endStudentSession(reason){
   if(role!=='student')return;
-  if('speechSynthesis'in window)speechSynthesis.cancel();
+  stopSpeaking();
   role=null;session=null;
   $('words').value='';$('preview').classList.add('hidden');
-  $('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();
+  $('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;
   $('pinEntry').value='';
   $('endSessionPanel').classList.add('hidden');$('endPin').value='';$('endPinMsg').textContent='';
   if(document.fullscreenElement&&document.exitFullscreen){try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
@@ -96,7 +96,7 @@ $('endSessionCancel').onclick=()=>{$('endSessionPanel').classList.add('hidden');
 function guardFresh(){return uiPickerOpen&&(Date.now()-pickerArmedAt<5000)}
 function leaveDetected(){if(role==='student')endStudentSession('Session ended — you left the page. Ask your tutor to unlock.')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!guardFresh())leaveDetected()});
-window.addEventListener('pagehide',()=>{if(role==='student'){if('speechSynthesis'in window)speechSynthesis.cancel();role=null;session=null}});
+window.addEventListener('pagehide',()=>{if(role==='student'){stopSpeaking();role=null;session=null}});
 window.addEventListener('blur',()=>{if(guardFresh())return;leaveDetected()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&role==='student'&&session&&session.hadFullscreen)leaveDetected()});
 window.addEventListener('beforeunload',e=>{if(role==='student'){e.preventDefault();e.returnValue=''}});
@@ -167,27 +167,206 @@ if('speechSynthesis'in window){loadVoices();speechSynthesis.addEventListener&&sp
 $('voiceFemale').addEventListener('change',()=>{voiceChoice='female';saveVoiceChoice()});
 $('voiceMale').addEventListener('change',()=>{voiceChoice='male';saveVoiceChoice()});
 $('speed').oninput=()=>$('speedText').textContent=Number($('speed').value).toFixed(2)+'×';
-function speak(t){if(!role||role!=='student')return;if(!('speechSynthesis'in window)){$('speechMsg').textContent='Speech is unavailable in this browser.';return}t=t.trim();if(!t){$('speechMsg').textContent='Add or select some text first.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=Number($('speed').value);const chosen=getChosenVoice();if(chosen)u.voice=chosen;u.onstart=()=>$('speechMsg').textContent='Reading aloud…';u.onend=()=>$('speechMsg').textContent='Finished reading.';u.onerror=()=>$('speechMsg').textContent='Speech could not finish. Try another voice.';speechSynthesis.speak(u)}
-$('readAll').onclick=()=>speak($('words').value);$('readSelected').onclick=()=>{const el=$('words');const t=el.value.slice(el.selectionStart,el.selectionEnd);if(!t.trim()){$('speechMsg').textContent='Highlight the words you want to hear first, or choose Read all.';return}speak(t)};$('stop').onclick=()=>{if("speechSynthesis" in window) speechSynthesis.cancel();$('speechMsg').textContent='Stopped.'};$('clear').onclick=()=>{if("speechSynthesis" in window) speechSynthesis.cancel();$('words').value='';$('words').focus();$('speechMsg').textContent='Text cleared.'};$('testVoice').onclick=()=>speak('Hello. This is your reading voice.');
-/* Tidy OCR text: trim each line, drop empty lines, keep the reading order. */
-function tidyOcrText(raw){
-  return (raw||'').split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>l.length>0);
+/* Speak a list of parts in order, with a short pause between parts, so a
+   question is read and then each option in turn, as whole sentences.
+   A new reading or Stop cancels the queue (the token check stops a
+   part that is waiting on its pause from starting). */
+function stopSpeaking(){if('speechSynthesis'in window)speechSynthesis.cancel();speakToken++;speakQueue=[]}
+function speakParts(parts){
+  if(!role||role!=='student')return;
+  if(!('speechSynthesis'in window)){$('speechMsg').textContent='Speech is unavailable in this browser.';return}
+  parts=(parts||[]).map(p=>(p||'').trim()).filter(Boolean);
+  if(!parts.length){$('speechMsg').textContent='Add or select some text first.';return}
+  speechSynthesis.cancel();
+  const token=++speakToken;
+  speakQueue=parts.slice();
+  const next=()=>{
+    if(token!==speakToken)return;
+    const t=speakQueue.shift();
+    if(!t){$('speechMsg').textContent='Finished reading.';return}
+    const u=new SpeechSynthesisUtterance(t);
+    u.rate=Number($('speed').value);
+    const chosen=getChosenVoice();if(chosen)u.voice=chosen;
+    u.onstart=()=>{if(token===speakToken)$('speechMsg').textContent='Reading aloud…'};
+    u.onend=()=>{if(token!==speakToken)return;if(speakQueue.length)setTimeout(next,200);else $('speechMsg').textContent='Finished reading.'};
+    u.onerror=()=>{if(token===speakToken)$('speechMsg').textContent='Speech could not finish. Try another voice.'};
+    speechSynthesis.speak(u);
+  };
+  next();
 }
-function showOcrParagraphs(paras){
+function speak(t){speakParts([t])}
+$('readAll').onclick=()=>speak($('words').value);$('readSelected').onclick=()=>{const el=$('words');const t=el.value.slice(el.selectionStart,el.selectionEnd);if(!t.trim()){$('speechMsg').textContent='Highlight the words you want to hear first, or choose Read all.';return}speak(t)};$('stop').onclick=()=>{stopSpeaking();$('speechMsg').textContent='Stopped.'};$('clear').onclick=()=>{stopSpeaking();$('words').value='';$('words').focus();$('speechMsg').textContent='Text cleared.'};$('testVoice').onclick=()=>speak('Hello. This is your reading voice.');
+/* Tidy OCR text — light touch only. Never rewrite the wording: join words
+   split across lines (a hyphen at a line end joins the word, but only when
+   the next line starts with a lowercase letter), join a line to the next
+   when the sentence clearly continues (no sentence punctuation at the end
+   and the next line starts with a lowercase letter), drop lines that are
+   only stray punctuation or a single stray character, collapse spaces. */
+function tidyOcrText(raw){
+  const rawLines=(raw||'').split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim());
+  const lines=[];
+  for(const line of rawLines){
+    if(!line)continue;
+    if(/^[^\p{L}\p{N}]+$/u.test(line))continue;
+    if(line.length===1&&!/\d/.test(line))continue;
+    const prev=lines[lines.length-1];
+    if(prev!==undefined&&/^[a-zà-öø-ÿ]/.test(line)){
+      if(prev.endsWith('-')){lines[lines.length-1]=prev.slice(0,-1)+line;continue}
+      if(!/[.!?:;…]$/.test(prev)){lines[lines.length-1]=prev+' '+line;continue}
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+/* Parse tidied lines into exam questions and options. A question starts a
+   line beginning Q1 / Q 1 / Question 1 / 1. / 1) (numbers 1–99). An option
+   starts a line beginning A. / A) / (A) / a. / a) (letters A–E). Lines
+   after a question or an option belong to it, up to the next question or
+   option. Option-like lines with no question open are left as plain text
+   — the app never forces text into a Q&A shape. A question with no
+   options is read as normal text, without a label. */
+const Q_START=/^(?:Q\.?\s*(\d+)|Question\s+(\d+)|([1-9]\d?)[\.\)])[\s\.\)\:\-]*(.*)$/i;
+const OPT_START=/^\(?([A-Ea-e])[.)]\s*(.*)$/;
+function parseExamText(lines){
+  const blocks=[];
+  let current=null,currentOpt=null;
+  for(const line of lines){
+    const qm=line.match(Q_START);
+    if(qm){
+      current={type:'qa',number:+(qm[1]||qm[2]||qm[3]),question:(qm[4]||'').trim(),options:[]};
+      blocks.push(current);currentOpt=null;continue;
+    }
+    const om=! /^e\.g\./i.test(line)&&line.match(OPT_START);
+    if(om&&current){
+      currentOpt={letter:om[1].toUpperCase(),text:(om[2]||'').trim()};
+      current.options.push(currentOpt);continue;
+    }
+    if(currentOpt){currentOpt.text=(currentOpt.text?currentOpt.text+' ':'')+line;continue}
+    if(current){current.question=(current.question?current.question+' ':'')+line;continue}
+    blocks.push({type:'plain',text:line});
+  }
+  return blocks;
+}
+/* Turn blocks into spoken parts. A question with options becomes
+   "Question N: ..." then "Option A: ...", "Option B: ..." in order. A
+   question with no options, and plain text, is read as normal text with
+   no label. Whole sentences only — nothing is split mid-sentence, read
+   letter-by-letter, or given extra commentary beyond those labels. */
+function blocksToParts(blocks){
+  const parts=[];
+  for(const b of blocks||[]){
+    if(b.type==='qa'&&b.options.length){
+      parts.push('Question '+b.number+': '+b.question);
+      for(const o of b.options)parts.push('Option '+o.letter+': '+o.text);
+    }else{
+      parts.push(b.type==='qa'?b.question:b.text);
+    }
+  }
+  return parts;
+}
+function showOcrBlocks(blocks){
   const list=$('ocrList');list.replaceChildren();
-  for(const p of paras){
-    const b=document.createElement('button');b.type='button';b.className='ocr-para';b.textContent=p;
-    b.onclick=()=>speak(p);list.append(b);
+  for(const b of blocks){
+    const btn=document.createElement('button');btn.type='button';btn.className='ocr-para';
+    if(b.type==='qa'&&b.options.length){
+      btn.textContent='Question '+b.number+': '+b.question+'\n'+b.options.map(o=>o.letter+'. '+o.text).join('\n');
+      btn.onclick=()=>speakParts(blocksToParts([b]));
+    }else{
+      btn.textContent=b.type==='qa'?b.question:b.text;
+      btn.onclick=()=>speak(btn.textContent);
+    }
+    list.append(btn);
   }
   $('ocrResult').classList.remove('hidden');
 }
 $('readOcrAll').onclick=()=>{
-  const paras=Array.from($('ocrList').children).map(el=>el.textContent);
-  if(!paras.length){$('ocrMsg').textContent='Take a photo first, then the words will appear here.';return}
-  speak(paras.join(' '));
+  if(!lastOcrBlocks||!lastOcrBlocks.length){$('ocrMsg').textContent='Take a photo first, then the words will appear here.';return}
+  speakParts(blocksToParts(lastOcrBlocks));
 };
-async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const result=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'}});const paras=tidyOcrText(result.data.text);const readable=paras.join(' ').replace(/[^A-Za-z0-9]/g,'');if(!paras.length||readable.length<3){$('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();$('ocrMsg').textContent='I couldn\'t read much from that photo — try again with better light, closer in.';return}$('ocrMsg').textContent='Text found. Tap a paragraph to hear just that bit, or read it all.';showOcrParagraphs(paras);speak(paras.join(' '))}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
+/* ---------- Photo clean-up before OCR ----------
+   Photos of screens are the hardest input for OCR: glare, moiré and
+   banding confuse it, while a screenshot is pixel-perfect. Cleaning the
+   image first — upscale small photos, greyscale, stretch the contrast,
+   binarise — gives Tesseract a much better chance. The pixel work is
+   small pure functions on pixel-data arrays, so it can be unit-tested;
+   the canvas wrapper below just moves pixels in and out. */
+function greyscalePixels(data){
+  for(let i=0;i+3<data.length;i+=4){
+    const g=Math.round(0.299*data[i]+0.587*data[i+1]+0.114*data[i+2]);
+    data[i]=g;data[i+1]=g;data[i+2]=g;
+  }
+  return data;
+}
+function stretchContrast(data){
+  let min=255,max=0;
+  for(let i=0;i<data.length;i+=4){const g=data[i];if(g<min)min=g;if(g>max)max=g}
+  if(max<=min)return data;
+  const range=max-min;
+  for(let i=0;i<data.length;i+=4){
+    const v=Math.round((data[i]-min)*255/range);
+    data[i]=v;data[i+1]=v;data[i+2]=v;
+  }
+  return data;
+}
+function otsuThreshold(data){
+  const hist=new Array(256).fill(0);let total=0;
+  for(let i=0;i<data.length;i+=4){hist[data[i]]++;total++}
+  let sum=0;for(let t=0;t<256;t++)sum+=t*hist[t];
+  let sumB=0,wB=0,maxVar=-1,threshold=127;
+  for(let t=0;t<256;t++){
+    wB+=hist[t];if(!wB)continue;
+    const wF=total-wB;if(!wF)break;
+    sumB+=t*hist[t];
+    const mB=sumB/wB,mF=(sum-sumB)/wF;
+    const between=wB*wF*(mB-mF)*(mB-mF);
+    if(between>maxVar){maxVar=between;threshold=t}
+  }
+  return threshold;
+}
+function binarisePixels(data,threshold){
+  const t=typeof threshold==='number'?threshold:otsuThreshold(data);
+  for(let i=0;i<data.length;i+=4){
+    const v=data[i]<=t?0:255;
+    data[i]=v;data[i+1]=v;data[i+2]=v;
+  }
+  return data;
+}
+function cleanImagePixels(data){greyscalePixels(data);stretchContrast(data);binarisePixels(data);return data}
+/* Draw the photo to a canvas, scale it so the short side is at least
+   ~1200px (upscale small photos; cap the long side at 3000px so a big
+   phone photo stays manageable), clean the pixels, and hand the cleaned
+   image to OCR. Any failure falls back to the original photo — a failed
+   clean-up must never block reading. */
+async function prepareImageForOcr(file){
+  try{
+    let bitmap;
+    if(typeof createImageBitmap==='function'){bitmap=await createImageBitmap(file)}
+    else{bitmap=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=URL.createObjectURL(file)})}
+    const srcW=bitmap.width||bitmap.naturalWidth,srcH=bitmap.height||bitmap.naturalHeight;
+    if(!srcW||!srcH)throw new Error('no size');
+    let scale=1;
+    const shortSide=Math.min(srcW,srcH),longSide=Math.max(srcW,srcH);
+    if(shortSide<1200)scale=1200/shortSide;
+    if(longSide*scale>3000)scale=3000/longSide;
+    const w=Math.max(1,Math.round(srcW*scale)),h=Math.max(1,Math.round(srcH*scale));
+    const canvas=document.createElement('canvas');
+    canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext&&canvas.getContext('2d');
+    if(!ctx)throw new Error('no canvas');
+    ctx.drawImage(bitmap,0,0,w,h);
+    const imgData=ctx.getImageData(0,0,w,h);
+    cleanImagePixels(imgData.data);
+    ctx.putImageData(imgData,0,0);
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+    if(bitmap.close)try{bitmap.close()}catch(e){}
+    if(!blob)throw new Error('no blob');
+    return blob;
+  }catch(e){return file}
+}
+async function readImage(file){if(!file)return;if(!file.type.startsWith('image/')){$('ocrMsg').textContent='Please choose an image file.';return}if(ocrBusy)return;ocrBusy=true;const url=URL.createObjectURL(file);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrMsg').textContent='Loading text recognition…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const cleaned=await prepareImageForOcr(file);const result=await Tesseract.recognize(cleaned,'eng',{logger:m=>{if(m.status==='recognizing text')$('ocrMsg').textContent='Recognising text: '+Math.round(m.progress*100)+'%'},tessedit_pageseg_mode:'6',tessedit_ocr_engine_mode:'1'});const lines=tidyOcrText(result.data.text);const readable=lines.join(' ').replace(/[^A-Za-z0-9]/g,'');if(!lines.length||readable.length<3){$('ocrResult').classList.add('hidden');$('ocrList').replaceChildren();lastOcrBlocks=null;$('ocrMsg').textContent='I couldn\'t read much from that photo — try again with better light, closer in. Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.';return}const blocks=parseExamText(lines);lastOcrBlocks=blocks;$('ocrMsg').textContent='Text found. Tap a paragraph to hear just that bit, or read it all.';showOcrBlocks(blocks);speakParts(blocksToParts(blocks))}catch(err){$('ocrMsg').textContent='Could not load image recognition. Check your internet connection and try again.'}finally{ocrBusy=false;setTimeout(()=>URL.revokeObjectURL(url),1000)}}
 for(const id of ['cameraInput','fileInput'])$(id).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)readImage(f);e.target.value='' });
+/* Test hook: exposes the pure functions for the Node harness. Not part of the UI. */
+if(typeof window!=='undefined'){window.__rtmTest={greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,tidyOcrText,parseExamText,blocksToParts}}
 setScreen('login');showLock();
 })();
 
