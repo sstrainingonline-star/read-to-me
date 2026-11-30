@@ -20,12 +20,12 @@
 <section id="login" class="login"><div class="panel"><p class="eyebrow">Tutor lock</p><h1 id="lockTitle">Locked.</h1><p class="muted" id="lockText">This device is locked for reading. Ask your tutor to unlock it.</p><div id="pinSetup" class="hidden"><p class="muted">First run: choose a tutor PIN. Only the tutor knows it. It is stored only on this device — never in the code, and never online.</p><label for="pinNew">Tutor PIN (4 or more numbers)</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="off" placeholder="Choose a PIN"><label for="pinNew2">Repeat tutor PIN</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat the PIN"><button id="setPinBtn" class="primary full" style="margin-top:18px" type="button">Set tutor PIN →</button></div><div id="pinUnlock"><form id="unlockForm"><label for="pinEntry">Tutor PIN</label><input id="pinEntry" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN" required><div class="button-row" style="margin-top:18px"><button class="primary" type="submit">Unlock for student →</button><button id="tutorSettingsBtn" class="navy" type="button">Tutor settings</button></div><p id="loginMsg" class="message" role="status"></p></form></div><p class="subtle" style="margin-top:18px">Tutor lock · The PIN is stored only on this device. If you leave this page, the session ends and only the tutor can unlock it again.</p></div></section>
 
 <section id="reader" class="hidden"><div id="endSessionPanel" class="panel hidden" style="margin-bottom:18px"><h2>Tutor: end this session</h2><p class="muted">Enter the tutor PIN to end the student's session and lock the device.</p><label for="endPin">Tutor PIN</label><input id="endPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter tutor PIN"><div class="button-row" style="margin-top:12px"><button id="endSessionConfirm" class="primary" type="button">End session &amp; lock</button><button id="endSessionCancel" class="outline" type="button">Cancel</button></div><p id="endPinMsg" class="message" role="status"></p></div>
-<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><p class="hint" id="screenTip">Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.</p><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p><label for="voiceSelect">Or choose a voice yourself</label><select id="voiceSelect"><option value="">Use the choice above</option></select><p class="hint">Pick a voice by name — this overrides the two choices above. Useful if the phone's male voice has a name the app does not recognise.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
+<div class="reader-header"><div><p class="eyebrow">Student reading space</p><h1>What would you like to read?</h1><p class="muted">Take a photo, choose an image or type your words.</p></div><span class="status">● Reader ready</span></div><div class="grid"><div class="panel"><p class="eyebrow">Step 1</p><h2>Add your words</h2><div class="button-row"><label id="cameraLabel" class="upload navy" for="cameraInput">📷 Take photo</label><label id="fileLabel" class="upload outline" for="fileInput">＋ Choose image</label></div><p class="hint" id="screenTip">Photographing a screen often reads badly — take a screenshot instead and choose it from your photos, it reads much better.</p><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden><input id="fileInput" type="file" accept="image/*" hidden><img id="preview" class="preview hidden" alt="Selected image preview"><p id="ocrMsg" class="hint" role="status">Or type directly into the box on the right. Image recognition requires internet access.</p><div id="ocrResult" class="hidden"><p class="eyebrow" style="margin-top:14px">What the photo says</p><div id="ocrList"></div><p class="hint">Tap a paragraph to hear just that bit.</p><button id="readOcrAll" class="navy" type="button">Read all of it</button></div><p class="select-note">After recognition, the words appear below — tap a paragraph to hear just that bit, or read it all.</p></div><div class="panel"><p class="eyebrow">Step 2</p><h2>Listen to the words</h2><label for="words">Your text</label><textarea id="words" placeholder="Type or paste words here, or choose a photo. To read just one question, highlight its words in this box."></textarea><div class="button-row" style="margin-top:12px"><button id="readSelected" class="primary" type="button">🔊 Read selected</button><button id="readAll" class="navy" type="button">Read all</button></div><div class="button-row" style="margin-top:10px"><button id="stop" class="outline" type="button">■ Stop</button><button id="clear" class="outline" type="button">Clear text</button></div><p id="speechMsg" class="hint" role="status">Select words or press Read all.</p></div></div><div class="panel" style="margin-top:18px"><p class="eyebrow">Step 3</p><h2>Your reading settings</h2><div class="controls"><div><label>Voice — choose one</label><label class="voice-choice" for="voiceFemale"><input type="radio" id="voiceFemale" name="voiceChoice" value="female" checked> <span id="voiceFemaleLabel">Female voice</span></label><label class="voice-choice" for="voiceMale"><input type="radio" id="voiceMale" name="voiceChoice" value="male"> <span id="voiceMaleLabel">Male voice</span></label><p id="voiceNote" class="hint">The voices come from your phone. If a voice is missing, add more in your phone's text-to-speech settings.</p><label for="voiceSelect">Or choose a voice yourself</label><select id="voiceSelect"><option value="">Use the choice above</option></select><p class="hint">Pick a voice by name — this overrides the two choices above. Useful if the phone's male voice has a name the app does not recognise.</p></div><div><label for="speed">Speed: <span id="speedText">0.90×</span></label><input id="speed" type="range" min="0.6" max="1.3" value="0.9" step="0.05"><button id="testVoice" class="outline" type="button" style="margin-top:12px">▶ Test voice</button><p id="voiceUsing" class="hint">Using voice: Phone default voice</p></div></div></div><div class="info"><b>Reading support only — tutor lock is on.</b> This app reads text without providing answers. If you leave this page, your session ends and only your tutor can unlock it again. A web page cannot physically stop you switching apps, so for formal assessments also use the device's own lock (see the README) and the relevant approval and invigilation arrangements.</div></section>
 <section id="crop" class="hidden"><div class="reader-header"><div><p class="eyebrow">Step 1 — choose the part</p><h1>Choose the part to read</h1><p class="muted">Drag the red box over the question. Only that part will be read.</p></div></div><div class="panel"><div id="cropWrap" class="crop-wrap"><img id="cropImg" alt="Photo to crop"><div id="cropBox" class="crop-box"><div id="cropHandle-nw" class="crop-handle" data-handle="nw"></div><div id="cropHandle-n" class="crop-handle" data-handle="n"></div><div id="cropHandle-ne" class="crop-handle" data-handle="ne"></div><div id="cropHandle-e" class="crop-handle" data-handle="e"></div><div id="cropHandle-se" class="crop-handle" data-handle="se"></div><div id="cropHandle-s" class="crop-handle" data-handle="s"></div><div id="cropHandle-sw" class="crop-handle" data-handle="sw"></div><div id="cropHandle-w" class="crop-handle" data-handle="w"></div></div></div><p id="cropMsg" class="message" role="status"></p><div class="button-row"><button id="readCropBtn" class="primary" type="button">Read this part</button><button id="readWholeBtn" class="navy" type="button">Read the whole photo</button></div><p style="margin-top:12px"><button id="cropCancelBtn" class="linklike" type="button">Choose a different photo</button></p><p class="hint">A wide photo of a screen reads badly — cropping to just the question fixes it. A screenshot reads best of all.</p></div></section>
 <section id="admin" class="hidden"><div class="reader-header"><div><p class="eyebrow">Tutor settings</p><h1>Tutor settings</h1><p class="muted">Change the tutor PIN for this device.</p></div></div><div class="panel"><h2>Change tutor PIN</h2><form id="changePinForm"><label for="pinCurrent">Current tutor PIN</label><input id="pinCurrent" type="password" inputmode="numeric" autocomplete="off" placeholder="Current PIN" required><label for="pinChangeNew">New tutor PIN (4 or more numbers)</label><input id="pinChangeNew" type="password" inputmode="numeric" autocomplete="off" placeholder="New PIN" required><label for="pinChangeNew2">Repeat new tutor PIN</label><input id="pinChangeNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="Repeat new PIN" required><button class="primary" style="margin-top:12px" type="submit">Change PIN</button><p id="pinMsg" class="message" role="status"></p></form>
 <p class="hint">The PIN is stored only on this device. If you forget it, clear the site's website data in the browser settings and the first-run PIN setup appears again.</p>
 </div></section>
-</main><footer class="foot">RTM · Read To Me · Learning Support</footer>
+</main><footer class="foot">RTM · Read To Me · Learning Support · Version <span id="buildVersion">20261130-voice</span></footer>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -33,6 +33,8 @@ let role=null,session=null,voices=[],femaleVoice=null,maleVoice=null,femaleLabel
 const pinKey='rtm-tutor-pin-v1';
 const voiceChoiceKey='rtm-voice-choice-v1';
 const manualVoiceKey='rtm-voice-manual-v1';
+/* Build version, shown in the footer and checked against the live page on load (see the freshness check below). Bump it on every new build. */
+const RTM_BUILD='20261130-voice';
 
 /* ---------- Tutor PIN: set by the tutor, stored only on this device, hashed ---------- */
 function bufToHex(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -235,11 +237,26 @@ function updateVoiceNote(){
   $('voiceNote').textContent=note;
 }
 function saveVoiceChoice(){try{localStorage.setItem(voiceChoiceKey,voiceChoice)}catch(e){}}
+/* Voice list timing: getVoices() often returns an empty list at first, and
+   voiceschanged does not always fire reliably (notably on iOS Safari).
+   So, when no English voices are found yet, keep looking: retry after
+   500ms and again after 2s, then stop. Once English voices appear, the
+   retries stop and the list is settled. */
+let voiceRetryTimer=null,voiceRetryCount=0,voicesReady=false;
+function scheduleVoiceRetry(){
+  if(voicesReady||voiceRetryCount>=2||voiceRetryTimer)return;
+  const delay=voiceRetryCount===0?500:2000;
+  voiceRetryCount++;
+  voiceRetryTimer=setTimeout(()=>{voiceRetryTimer=null;if(voicesReady)return;loadVoices()},delay);
+}
 function loadVoices(){
   if(!('speechSynthesis'in window))return;
   voices=speechSynthesis.getVoices()||[];
   try{manualVoiceURI=localStorage.getItem(manualVoiceKey)||null}catch(e){manualVoiceURI=null}
   pickVoices(voices);
+  const enCount=voices.filter(v=>/^en/i.test(v.lang||'')).length;
+  if(enCount>0){voicesReady=true;if(voiceRetryTimer){clearTimeout(voiceRetryTimer);voiceRetryTimer=null}}
+  else{voicesReady=false;if(voiceRetryCount>=2)voicesSettled=true;scheduleVoiceRetry()}
   let saved='female';try{saved=localStorage.getItem(voiceChoiceKey)||'female'}catch(e){}
   voiceChoice=(saved==='male')?'male':'female';
   $('voiceFemale').checked=voiceChoice==='female';
@@ -247,7 +264,15 @@ function loadVoices(){
   $('voiceFemaleLabel').textContent=femaleLabel;
   $('voiceMaleLabel').textContent=maleLabel;
   updateVoiceNote();
+  updateVoiceReadout();
   rebuildVoiceSelect();
+}
+/* The voice that will actually be used, shown under the Test voice button
+   so the tutor can see which voice is selected before hearing it. */
+function updateVoiceReadout(){
+  const el=$('voiceUsing');if(!el)return;
+  const chosen=getChosenVoice();
+  el.textContent='Using voice: '+((chosen&&chosen.name)?chosen.name:'Phone default voice');
 }
 function getChosenVoice(){
   if(manualVoiceURI){
@@ -257,8 +282,8 @@ function getChosenVoice(){
   return voiceChoice==='male'?maleVoice:femaleVoice;
 }
 if('speechSynthesis'in window){loadVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{voicesSettled=true;loadVoices()})}
-$('voiceFemale').addEventListener('change',()=>{voiceChoice='female';saveVoiceChoice()});
-$('voiceMale').addEventListener('change',()=>{voiceChoice='male';saveVoiceChoice()});
+$('voiceFemale').addEventListener('change',()=>{voiceChoice='female';saveVoiceChoice();updateVoiceReadout()});
+$('voiceMale').addEventListener('change',()=>{voiceChoice='male';saveVoiceChoice();updateVoiceReadout()});
 /* Choose a voice by name: the dropdown lists every English voice on the
    phone by its real name, so the tutor can pick the actual male voice
    even when its name does not say so. The choice overrides the two
@@ -286,6 +311,7 @@ $('voiceSelect').addEventListener('change',()=>{
     if(manualVoiceURI)localStorage.setItem(manualVoiceKey,manualVoiceURI);
     else localStorage.removeItem(manualVoiceKey);
   }catch(e){}
+  updateVoiceReadout();
 });
 $('speed').oninput=()=>$('speedText').textContent=Number($('speed').value).toFixed(2)+'×';
 /* Speak a list of parts in order, with a short pause between parts, so a
@@ -307,7 +333,12 @@ function speakParts(parts){
     if(!t){$('speechMsg').textContent='Finished reading.';return}
     const u=new SpeechSynthesisUtterance(t);
     u.rate=Number($('speed').value);
-    const chosen=getChosenVoice();if(chosen)u.voice=chosen;
+    /* Tell the phone the voice's language too: some browsers (notably iOS
+       Safari) ignore a voice whose language does not match the utterance
+       language and silently fall back to the default voice, so every
+       choice sounds the same. Matching the language makes the chosen
+       voice actually be used. */
+    const chosen=getChosenVoice();if(chosen){u.voice=chosen;u.lang=chosen.lang||'en-GB'}
     u.onstart=()=>{if(token===speakToken)$('speechMsg').textContent='Reading aloud…'};
     u.onend=()=>{if(token!==speakToken)return;if(speakQueue.length)setTimeout(next,200);else $('speechMsg').textContent='Finished reading.'};
     u.onerror=()=>{if(token===speakToken)$('speechMsg').textContent='Speech could not finish. Try another voice.'};
@@ -683,9 +714,41 @@ $('readCropBtn').onclick=async()=>{
 $('readWholeBtn').onclick=()=>{const f=pendingPhotoFile;hideCrop();clearPicker();if(f)readImage(f)};
 $('cropCancelBtn').onclick=()=>{hideCrop();clearPicker()};
 
+/* ---------- Freshness: make sure the phone is not running an old cached copy ----------
+   GitHub Pages cannot set cache headers, so the page checks itself. On
+   load — on the lock screen only, never during a student session — it
+   fetches the live page with no-store and a cache-busting query, reads
+   the build version from the fetched text, and reloads once with a
+   cache-busting query if the server has a different build. If the fetch
+   fails (offline) nothing happens and the page carries on as normal. */
+let freshnessReloaded=false;
+function pageUrlWithVersion(v){
+  let p='/';
+  try{p=(typeof location!=='undefined'&&location.pathname)||'/'}catch(e){p='/'}
+  const base=p.endsWith('/')?p+'index.html':p;
+  return base+(v?'?v='+encodeURIComponent(v):'');
+}
+async function checkFreshness(){
+  if(freshnessReloaded)return;
+  if(role!==null)return;
+  if(typeof fetch!=='function')return;
+  try{
+    const res=await fetch(pageUrlWithVersion(String(Date.now())),{cache:'no-store'});
+    if(!res||!res.ok)return;
+    const text=await res.text();
+    const m=text.match(/const RTM_BUILD\s*=\s*'([^']+)'/);
+    if(!m||m[1]===RTM_BUILD)return;
+    if(role!==null)return;
+    freshnessReloaded=true;
+    if(typeof location!=='undefined'&&location)location.href=pageUrlWithVersion(m[1]);
+  }catch(e){/* offline or fetch failed — carry on with the cached copy */}
+}
+
 /* Test hook: exposes the pure functions for the Node harness. Not part of the UI. */
-if(typeof window!=='undefined'){window.__rtmTest={greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,invertIfDark,tidyOcrText,parseExamText,blocksToParts,parseEmailText,emailSpokenParts,getCropRegion,setCropRegion,checkPickerSafety,pickerState}}
+if(typeof window!=='undefined'){window.__rtmTest={RTM_BUILD,greyscalePixels,stretchContrast,otsuThreshold,binarisePixels,cleanImagePixels,invertIfDark,tidyOcrText,parseExamText,blocksToParts,parseEmailText,emailSpokenParts,getCropRegion,setCropRegion,checkPickerSafety,pickerState,checkFreshness,freshnessState:()=>({reloaded:freshnessReloaded,build:RTM_BUILD}),voiceRetryState:()=>({ready:voicesReady,retries:voiceRetryCount,timerPending:!!voiceRetryTimer})}}
+$('buildVersion').textContent=RTM_BUILD;
 setScreen('login');showLock();
+checkFreshness();
 })();
 
 </script></body></html>
